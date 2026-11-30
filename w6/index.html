@@ -1,83 +1,89 @@
-<!-- Tailwind CSS & Google Fonts (Zen Maru Gothic + Noto Sans TC) -->
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>今日選哪個？｜日式奶油風二選一投票所</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Zen Maru Gothic + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: {
-          sans: ['"Noto Sans TC"', 'sans-serif'],
-          maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
-        },
-        colors: {
-          cream: {
-            bg: '#FAF6F0',
-            card: '#FFFDF9',
-            soft: '#F4ECE1',
-            border: '#E8DCCB',
-            latte: '#B88B58',
-            latteDark: '#9E7343',
-            espresso: '#4A3F35',
-            taupe: '#8C7D70',
-            terracotta: '#D98A6C',
-            matcha: '#869F82',
-            butter: '#F6E4C1'
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              bg: '#FAF6F0',
+              card: '#FFFDF9',
+              soft: '#F4ECE1',
+              border: '#E8DCCB',
+              latte: '#B88B58',
+              latteDark: '#9E7343',
+              espresso: '#4A3F35',
+              taupe: '#8C7D70',
+              terracotta: '#D98A6C',
+              matcha: '#869F82',
+              butter: '#F6E4C1'
+            }
+          },
+          boxShadow: {
+            'cream': '0 14px 34px -10px rgba(139, 115, 85, 0.12)',
+            'polaroid': '0 6px 18px -4px rgba(74, 63, 53, 0.08)',
           }
-        },
-        boxShadow: {
-          'cream': '0 14px 34px -10px rgba(139, 115, 85, 0.12)',
-          'polaroid': '0 6px 18px -4px rgba(74, 63, 53, 0.08)',
         }
       }
     }
-  }
-</script>
+  </script>
 
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    background-color: #FAF6F0;
-    background-image: radial-gradient(#E5D8C5 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: #4A3F35;
-    font-family: "Noto Sans TC", sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
+  <style>
+    body {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(#E5D8C5 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #4A3F35;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  .polaroid-slot {
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .polaroid-slot:active {
-    transform: scale(0.98);
-  }
+    .polaroid-slot {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-slot:active {
+      transform: scale(0.98);
+    }
 
-  .bar-fill {
-    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  input[type="file"] {
-    display: none;
-  }
+    input[type="file"] {
+      display: none;
+    }
 
-  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-    opacity: 0.6;
-    cursor: pointer;
-  }
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      opacity: 0.6;
+      cursor: pointer;
+    }
 
-  @keyframes floatSlow {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
-  }
-  .animate-float {
-    animation: floatSlow 3s ease-in-out infinite;
-  }
-</style>
-
-<div class="min-h-screen flex flex-col items-center justify-between py-6 px-4 sm:py-10">
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-6 px-4 sm:py-10">
 
   <!-- Toast 通知氣泡 -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
@@ -102,17 +108,17 @@
         <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-cream-butter text-cream-latteDark">
           ✦ 房主管理彩蛋
         </span>
-        <button onclick="closeAdminModal()" class="text-cream-taupe hover:text-cream-espresso text-lg leading-none p-1">✕</button>
+        <button type="button" onclick="closeAdminModal()" class="text-cream-taupe hover:text-cream-espresso text-lg leading-none p-1">✕</button>
       </div>
       <h3 class="font-maru font-bold text-xl text-cream-espresso mb-2">要提前結束並開票嗎？</h3>
       <p class="text-sm text-cream-taupe leading-relaxed mb-5">
         按下確認後，系統會立即鎖定目前票數並公開投票結果，所有朋友都能看到最終勝負。
       </p>
       <div class="flex gap-2.5">
-        <button onclick="closeAdminModal()" class="flex-1 py-2.5 px-4 rounded-2xl border border-cream-border text-sm font-medium text-cream-taupe hover:bg-cream-soft transition">
+        <button type="button" onclick="closeAdminModal()" class="flex-1 py-2.5 px-4 rounded-2xl border border-cream-border text-sm font-medium text-cream-taupe hover:bg-cream-soft transition">
           再等一下
         </button>
-        <button onclick="revealPollNow()" class="flex-1 py-2.5 px-4 rounded-2xl bg-cream-latte hover:bg-cream-latteDark text-white text-sm font-bold shadow-sm transition">
+        <button type="button" onclick="revealPollNow()" class="flex-1 py-2.5 px-4 rounded-2xl bg-cream-latte hover:bg-cream-latteDark text-white text-sm font-bold shadow-sm transition">
           立即開票 ✨
         </button>
       </div>
@@ -131,6 +137,7 @@
 
       <!-- 右上角隱藏彩蛋按鈕 -->
       <button 
+        type="button"
         id="easter-egg-btn"
         onclick="handleEasterEggClick()"
         title="房主彩蛋"
@@ -251,6 +258,7 @@
 
       <!-- 送出按鈕 -->
       <button 
+        type="button"
         onclick="createPoll()" 
         class="w-full py-3.5 rounded-2xl bg-cream-latte hover:bg-cream-latteDark active:scale-[0.99] text-white font-maru font-bold text-base shadow-md transition flex items-center justify-center gap-2">
         <span>建立專屬投票連結</span>
@@ -281,11 +289,13 @@
 
       <div class="space-y-2.5">
         <button 
+          type="button"
           onclick="copyShareLink()" 
           class="w-full py-3 rounded-2xl bg-cream-latte hover:bg-cream-latteDark text-white font-maru font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
           <span>📋 複製分享連結</span>
         </button>
         <button 
+          type="button"
           onclick="enterCreatedPoll()" 
           class="w-full py-3 rounded-2xl bg-cream-soft hover:bg-cream-butter/70 text-cream-espresso font-maru font-bold text-sm transition flex items-center justify-center gap-2">
           <span>立即進入投票畫面 ➔</span>
@@ -307,7 +317,7 @@
         <div class="text-4xl mb-3">🍂</div>
         <h3 class="font-maru font-bold text-lg text-cream-espresso">找不到這場投票</h3>
         <p id="vote-error-msg" class="text-xs text-cream-taupe mt-1 mb-5">連結可能已失效或編號有誤</p>
-        <button onclick="switchToCreateView()" class="px-5 py-2.5 rounded-2xl bg-cream-latte text-white font-maru font-bold text-sm">
+        <button type="button" onclick="switchToCreateView()" class="px-5 py-2.5 rounded-2xl bg-cream-latte text-white font-maru font-bold text-sm">
           發起一個新投票
         </button>
       </div>
@@ -348,6 +358,7 @@
             </div>
 
             <button 
+              type="button"
               id="btn-vote-A" 
               onclick="submitVote('A')" 
               class="w-full py-2.5 rounded-xl bg-cream-terracotta hover:opacity-90 active:scale-95 text-white font-maru font-bold text-sm shadow-xs transition">
@@ -380,6 +391,7 @@
             </div>
 
             <button 
+              type="button"
               id="btn-vote-B" 
               onclick="submitVote('B')" 
               class="w-full py-2.5 rounded-xl bg-cream-matcha hover:opacity-90 active:scale-95 text-white font-maru font-bold text-sm shadow-xs transition">
@@ -403,7 +415,7 @@
         <div id="waiting-notice" class="hidden bg-cream-soft/80 border border-cream-border rounded-2xl p-3.5 text-center mb-4">
           <p class="text-xs font-bold text-cream-espresso">💌 已收到你的一票！</p>
           <p class="text-[11px] text-cream-taupe mt-0.5">為保持神秘感，截止時間一到將自動揭曉票數</p>
-          <button onclick="fetchPollData(currentPollId, true)" class="mt-2 text-[11px] font-bold text-cream-latteDark underline">
+          <button type="button" onclick="fetchPollData(currentPollId, true)" class="mt-2 text-[11px] font-bold text-cream-latteDark underline">
             ↻ 立即檢查開票狀態
           </button>
         </div>
@@ -415,10 +427,10 @@
 
         <!-- 底部功能列 -->
         <div class="pt-3 border-t border-cream-border/70 flex items-center justify-between text-xs">
-          <button onclick="copyCurrentPollLink()" class="text-cream-latteDark hover:text-cream-espresso font-bold flex items-center gap-1 transition">
+          <button type="button" onclick="copyCurrentPollLink()" class="text-cream-latteDark hover:text-cream-espresso font-bold flex items-center gap-1 transition">
             <span>🔗 分享此投票</span>
           </button>
-          <button onclick="switchToCreateView()" class="text-cream-taupe hover:text-cream-espresso transition">
+          <button type="button" onclick="switchToCreateView()" class="text-cream-taupe hover:text-cream-espresso transition">
             + 建立新投票
           </button>
         </div>
@@ -431,555 +443,556 @@
     拍照二選一投票器 · Google Drive & Sheets 雲端驅動
   </footer>
 
-</div>
+  <script>
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyoCFRmjWBta-ohy5Xe2KmB9I-FjPsIlHWzDS524iWZMPWXiHO-ndweC0DLWa3bVhKhCA/exec';
 
-<script>
-  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyoCFRmjWBta-ohy5Xe2KmB9I-FjPsIlHWzDS524iWZMPWXiHO-ndweC0DLWa3bVhKhCA/exec';
+    let compressedImages = { A: null, B: null };
+    let currentPollId = null;
+    let currentPollData = null;
+    let countdownInterval = null;
+    let autoRefreshInterval = null;
 
-  let compressedImages = { A: null, B: null };
-  let currentPollId = null;
-  let currentPollData = null;
-  let countdownInterval = null;
-  let autoRefreshInterval = null;
+    document.addEventListener('DOMContentLoaded', () => {
+      setQuickDeadline(30, false);
 
-  (function init() {
-    setQuickDeadline(30, false);
-    const urlParams = new URLSearchParams(window.location.search);
-    const pollParam = urlParams.get('poll');
+      const urlParams = new URLSearchParams(window.location.search);
+      const pollParam = urlParams.get('poll');
 
-    if (pollParam) {
-      openPollView(pollParam);
-    } else {
-      switchToCreateView();
-    }
-  })();
-
-  function handleImageSelect(event, option) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const TARGET_SIZE = 800;
-        const canvas = document.createElement('canvas');
-        canvas.width = TARGET_SIZE;
-        canvas.height = TARGET_SIZE;
-        const ctx = canvas.getContext('2d');
-
-        const minSide = Math.min(img.width, img.height);
-        const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
-
-        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, TARGET_SIZE, TARGET_SIZE);
-        const base64Data = canvas.toDataURL('image/jpeg', 0.8);
-
-        compressedImages[option] = base64Data;
-
-        const previewEl = document.getElementById(`preview-${option}`);
-        const placeholderEl = document.getElementById(`placeholder-${option}`);
-        const retakeEl = document.getElementById(`retake-${option}`);
-
-        previewEl.src = base64Data;
-        previewEl.classList.remove('hidden');
-        placeholderEl.classList.add('hidden');
-        retakeEl.classList.remove('hidden');
-
-        const kb = Math.round((base64Data.length * 3) / 4 / 1024);
-        showToast(`選項 ${option} 已自動裁切為 1:1 (${kb}KB)`);
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function fillTitle(text) {
-    document.getElementById('input-title').value = text;
-  }
-
-  function setQuickDeadline(minutesToAdd, notify = true) {
-    const target = new Date(Date.now() + minutesToAdd * 60 * 1000);
-    const yyyy = target.getFullYear();
-    const mm = String(target.getMonth() + 1).padStart(2, '0');
-    const dd = String(target.getDate()).padStart(2, '0');
-    const hh = String(target.getHours()).padStart(2, '0');
-    const min = String(target.getMinutes()).padStart(2, '0');
-    document.getElementById('input-deadline').value = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
-    if (notify) showToast(`已設定 ${minutesToAdd} 分鐘後開票`);
-  }
-
-  function generatePollId() {
-    const timePart = Date.now().toString(36).toUpperCase();
-    const randPart = Math.random().toString(36).substring(2, 5).toUpperCase();
-    return `P${timePart}${randPart}`;
-  }
-
-  async function createPoll() {
-    const title = document.getElementById('input-title').value.trim();
-    const deadlineVal = document.getElementById('input-deadline').value;
-
-    if (!title) {
-      showToast('請先輸入投票題目喔！');
-      document.getElementById('input-title').focus();
-      return;
-    }
-    if (!compressedImages.A || !compressedImages.B) {
-      showToast('請拍好或選取 A、B 兩張照片！');
-      return;
-    }
-    if (!deadlineVal) {
-      showToast('請設定開票時間！');
-      return;
-    }
-
-    const deadlineDate = new Date(deadlineVal);
-    if (deadlineDate <= new Date()) {
-      showToast('開票時間必須晚於現在時間喔！');
-      return;
-    }
-
-    const pollId = generatePollId();
-    const deadlineISO = deadlineDate.toISOString();
-
-    showLoading('正在將照片沖洗並存入雲端...');
-
-    try {
-      const response = await fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'create',
-          pollId: pollId,
-          title: title,
-          imgA: compressedImages.A,
-          imgB: compressedImages.B,
-          deadline: deadlineISO
-        })
-      });
-
-      const result = await response.json();
-      hideLoading();
-
-      if (result.success) {
-        currentPollId = pollId;
-        const shareUrl = buildShareUrl(pollId);
-
-        try {
-          window.history.pushState({ poll: pollId }, '', `?poll=${pollId}`);
-        } catch (e) {}
-
-        document.getElementById('created-poll-id').textContent = pollId;
-        document.getElementById('share-url-input').value = shareUrl;
-
-        hideAllViews();
-        document.getElementById('view-created').classList.remove('hidden');
-        showToast('投票建立成功！✨');
+      if (pollParam) {
+        openPollView(pollParam);
       } else {
-        showToast(result.error || '建立失敗，請稍後再試');
+        switchToCreateView();
       }
-    } catch (err) {
-      hideLoading();
-      console.error(err);
-      showToast('連線發生錯誤，請檢查網路或 GAS 設定');
+    });
+
+    function handleImageSelect(event, option) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const TARGET_SIZE = 800;
+          const canvas = document.createElement('canvas');
+          canvas.width = TARGET_SIZE;
+          canvas.height = TARGET_SIZE;
+          const ctx = canvas.getContext('2d');
+
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, TARGET_SIZE, TARGET_SIZE);
+          const base64Data = canvas.toDataURL('image/jpeg', 0.8);
+
+          compressedImages[option] = base64Data;
+
+          const previewEl = document.getElementById(`preview-${option}`);
+          const placeholderEl = document.getElementById(`placeholder-${option}`);
+          const retakeEl = document.getElementById(`retake-${option}`);
+
+          previewEl.src = base64Data;
+          previewEl.classList.remove('hidden');
+          placeholderEl.classList.add('hidden');
+          retakeEl.classList.remove('hidden');
+
+          const kb = Math.round((base64Data.length * 3) / 4 / 1024);
+          showToast(`選項 ${option} 已自動裁切為 1:1 (${kb}KB)`);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
-  }
 
-  function buildShareUrl(pollId) {
-    const baseUrl = window.location.href.split('?')[0].split('#')[0];
-    return `${baseUrl}?poll=${pollId}`;
-  }
-
-  function copyShareLink() {
-    const url = document.getElementById('share-url-input').value;
-    copyToClipboard(url, '已複製專屬投票連結！快傳給朋友吧 📋');
-  }
-
-  function copyCurrentPollLink() {
-    if (!currentPollId) return;
-    copyToClipboard(buildShareUrl(currentPollId), '已複製投票網址！🔗');
-  }
-
-  function enterCreatedPoll() {
-    if (currentPollId) {
-      openPollView(currentPollId);
+    function fillTitle(text) {
+      document.getElementById('input-title').value = text;
     }
-  }
 
-  function switchToCreateView() {
-    clearTimers();
-    currentPollId = null;
-    currentPollData = null;
-    try {
-      window.history.pushState({}, '', window.location.pathname);
-    } catch (e) {}
-    hideAllViews();
-    document.getElementById('view-create').classList.remove('hidden');
-  }
+    function setQuickDeadline(minutesToAdd, notify = true) {
+      const target = new Date(Date.now() + minutesToAdd * 60 * 1000);
+      const yyyy = target.getFullYear();
+      const mm = String(target.getMonth() + 1).padStart(2, '0');
+      const dd = String(target.getDate()).padStart(2, '0');
+      const hh = String(target.getHours()).padStart(2, '0');
+      const min = String(target.getMinutes()).padStart(2, '0');
+      document.getElementById('input-deadline').value = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+      if (notify) showToast(`已設定 ${minutesToAdd} 分鐘後開票`);
+    }
 
-  function openPollView(pollId) {
-    currentPollId = pollId;
-    hideAllViews();
-    document.getElementById('view-vote').classList.remove('hidden');
-    document.getElementById('vote-skeleton').classList.remove('hidden');
-    document.getElementById('vote-content').classList.add('hidden');
-    document.getElementById('vote-error').classList.add('hidden');
+    function generatePollId() {
+      const timePart = Date.now().toString(36).toUpperCase();
+      const randPart = Math.random().toString(36).substring(2, 5).toUpperCase();
+      return `P${timePart}${randPart}`;
+    }
 
-    fetchPollData(pollId, false);
+    async function createPoll() {
+      const title = document.getElementById('input-title').value.trim();
+      const deadlineVal = document.getElementById('input-deadline').value;
 
-    clearTimers();
-    autoRefreshInterval = setInterval(() => {
-      if (currentPollId && currentPollData && !isPollClosed(currentPollData)) {
-        fetchPollData(currentPollId, false, true);
+      if (!title) {
+        showToast('請先輸入投票題目喔！');
+        document.getElementById('input-title').focus();
+        return;
       }
-    }, 8000);
-  }
-
-  async function fetchPollData(pollId, manualToast = false, silent = false) {
-    try {
-      const res = await fetch(`${GAS_API_URL}?poll=${encodeURIComponent(pollId)}`);
-      const data = await res.json();
-
-      document.getElementById('vote-skeleton').classList.add('hidden');
-
-      if (data.error) {
-        document.getElementById('vote-error').classList.remove('hidden');
-        document.getElementById('vote-error-msg').textContent = data.error;
+      if (!compressedImages.A || !compressedImages.B) {
+        showToast('請拍好或選取 A、B 兩張照片！');
+        return;
+      }
+      if (!deadlineVal) {
+        showToast('請設定開票時間！');
         return;
       }
 
-      currentPollData = data;
-      document.getElementById('vote-content').classList.remove('hidden');
-      renderPollUI(data);
-
-      if (manualToast) {
-        showToast(isPollClosed(data) ? '已開票！結果出爐 🎉' : '目前仍在投票中喔');
+      const deadlineDate = new Date(deadlineVal);
+      if (deadlineDate <= new Date()) {
+        showToast('開票時間必須晚於現在時間喔！');
+        return;
       }
-    } catch (err) {
-      console.error(err);
-      if (!silent) {
-        document.getElementById('vote-skeleton').classList.add('hidden');
-        document.getElementById('vote-error').classList.remove('hidden');
-        document.getElementById('vote-error-msg').textContent = '無法讀取投票資料，請確認網路連線';
+
+      const pollId = generatePollId();
+      const deadlineISO = deadlineDate.toISOString();
+
+      showLoading('正在將照片沖洗並存入雲端...');
+
+      try {
+        const response = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'create',
+            pollId: pollId,
+            title: title,
+            imgA: compressedImages.A,
+            imgB: compressedImages.B,
+            deadline: deadlineISO
+          })
+        });
+
+        const result = await response.json();
+        hideLoading();
+
+        if (result.success) {
+          currentPollId = pollId;
+          const shareUrl = buildShareUrl(pollId);
+
+          try {
+            window.history.pushState({ poll: pollId }, '', `?poll=${pollId}`);
+          } catch (e) {}
+
+          document.getElementById('created-poll-id').textContent = pollId;
+          document.getElementById('share-url-input').value = shareUrl;
+
+          hideAllViews();
+          document.getElementById('view-created').classList.remove('hidden');
+          showToast('投票建立成功！✨');
+        } else {
+          showToast(result.error || '建立失敗，請稍後再試');
+        }
+      } catch (err) {
+        hideLoading();
+        console.error(err);
+        showToast('連線發生錯誤，請檢查網路或 GAS 設定');
       }
     }
-  }
 
-  function isPollClosed(data) {
-    if (data.status === 'revealed') return true;
-    if (data.deadline && new Date() >= new Date(data.deadline)) return true;
-    return false;
-  }
-
-  function renderPollUI(data) {
-    document.getElementById('poll-title').textContent = data.title;
-
-    setDriveImage(document.getElementById('vote-img-A'), data.imgA);
-    setDriveImage(document.getElementById('vote-img-B'), data.imgB);
-
-    const closed = isPollClosed(data);
-    const myChoice = localStorage.getItem(`cream_poll_voted_${data.id}`);
-
-    document.getElementById('my-pick-A').classList.toggle('hidden', myChoice !== 'A');
-    document.getElementById('my-pick-B').classList.toggle('hidden', myChoice !== 'B');
-
-    if (closed) {
-      clearInterval(countdownInterval);
-
-      const statusBadge = document.getElementById('status-badge');
-      statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-cream-espresso text-cream-card mb-3';
-      statusBadge.innerHTML = '<span>✦ 已正式開票</span>';
-
-      document.getElementById('countdown-label').textContent = '投票狀態';
-      document.getElementById('countdown-timer').textContent = '已結束並公開結果';
-
-      document.getElementById('btn-vote-A').classList.add('hidden');
-      document.getElementById('btn-vote-B').classList.add('hidden');
-      document.getElementById('waiting-notice').classList.add('hidden');
-
-      const vA = Number(data.votesA || 0);
-      const vB = Number(data.votesB || 0);
-      const total = vA + vB;
-      const pctA = total === 0 ? 0 : Math.round((vA / total) * 100);
-      const pctB = total === 0 ? 0 : 100 - pctA;
-
-      document.getElementById('result-A').classList.remove('hidden');
-      document.getElementById('result-B').classList.remove('hidden');
-      document.getElementById('total-votes-box').classList.remove('hidden');
-
-      document.getElementById('pct-A').textContent = `${pctA}%`;
-      document.getElementById('count-A').textContent = `${vA} 票`;
-      document.getElementById('pct-B').textContent = `${pctB}%`;
-      document.getElementById('count-B').textContent = `${vB} 票`;
-      document.getElementById('total-votes-num').textContent = total;
-
-      requestAnimationFrame(() => {
-        document.getElementById('bar-A').style.width = `${pctA}%`;
-        document.getElementById('bar-B').style.width = `${pctB}%`;
-      });
-
-      const cardA = document.getElementById('card-A');
-      const cardB = document.getElementById('card-B');
-      const winA = document.getElementById('winner-A');
-      const winB = document.getElementById('winner-B');
-
-      cardA.classList.remove('border-cream-terracotta', 'ring-2', 'ring-cream-terracotta/30', 'opacity-75');
-      cardB.classList.remove('border-cream-matcha', 'ring-2', 'ring-cream-matcha/30', 'opacity-75');
-      winA.classList.add('hidden');
-      winB.classList.add('hidden');
-
-      if (vA > vB) {
-        winA.textContent = '👑 最高票勝出';
-        winA.classList.remove('hidden');
-        cardA.classList.add('border-cream-terracotta', 'ring-2', 'ring-cream-terracotta/30');
-        cardB.classList.add('opacity-75');
-      } else if (vB > vA) {
-        winB.textContent = '👑 最高票勝出';
-        winB.classList.remove('hidden');
-        cardB.classList.add('border-cream-matcha', 'ring-2', 'ring-cream-matcha/30');
-        cardA.classList.add('opacity-75');
-      } else if (total > 0) {
-        winA.textContent = '🤝 平手';
-        winB.textContent = '🤝 平手';
-        winA.classList.remove('hidden');
-        winB.classList.remove('hidden');
-      }
-
-    } else {
-      const statusBadge = document.getElementById('status-badge');
-      statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-cream-butter/80 text-cream-latteDark mb-3';
-      statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-cream-matcha animate-pulse"></span><span>投票進行中</span>';
-
-      document.getElementById('result-A').classList.add('hidden');
-      document.getElementById('result-B').classList.add('hidden');
-      document.getElementById('total-votes-box').classList.add('hidden');
-      document.getElementById('winner-A').classList.add('hidden');
-      document.getElementById('winner-B').classList.add('hidden');
-
-      if (myChoice) {
-        document.getElementById('btn-vote-A').classList.add('hidden');
-        document.getElementById('btn-vote-B').classList.add('hidden');
-        document.getElementById('waiting-notice').classList.remove('hidden');
-      } else {
-        document.getElementById('btn-vote-A').classList.remove('hidden');
-        document.getElementById('btn-vote-B').classList.remove('hidden');
-        document.getElementById('waiting-notice').classList.add('hidden');
-      }
-
-      startCountdown(data.deadline);
-    }
-  }
-
-  function setDriveImage(imgEl, url) {
-    if (!url) return;
-    if (imgEl.dataset.loadedUrl === url) return;
-    imgEl.dataset.loadedUrl = url;
-    imgEl.src = url;
-    imgEl.onerror = function() {
-      const match = url.match(/id=([^&]+)/);
-      if (match && !imgEl.dataset.retried) {
-        imgEl.dataset.retried = 'true';
-        imgEl.src = `https://lh3.googleusercontent.com/d/${match[1]}=s800`;
-      }
-    };
-  }
-
-  function startCountdown(deadlineStr) {
-    clearInterval(countdownInterval);
-    if (!deadlineStr) {
-      document.getElementById('countdown-timer').textContent = '無時間限制';
-      return;
+    function buildShareUrl(pollId) {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      return `${baseUrl}?poll=${pollId}`;
     }
 
-    const deadlineTime = new Date(deadlineStr).getTime();
+    function copyShareLink() {
+      const url = document.getElementById('share-url-input').value;
+      copyToClipboard(url, '已複製專屬投票連結！快傳給朋友吧 📋');
+    }
 
-    const updateTick = () => {
-      const now = Date.now();
-      const diff = deadlineTime - now;
+    function copyCurrentPollLink() {
+      if (!currentPollId) return;
+      copyToClipboard(buildShareUrl(currentPollId), '已複製投票網址！🔗');
+    }
 
-      if (diff <= 0) {
-        clearInterval(countdownInterval);
-        document.getElementById('countdown-timer').textContent = '00 : 00 : 00';
-        if (currentPollData) {
-          renderPollUI(currentPollData);
+    function enterCreatedPoll() {
+      if (currentPollId) {
+        openPollView(currentPollId);
+      }
+    }
+
+    function switchToCreateView() {
+      clearTimers();
+      currentPollId = null;
+      currentPollData = null;
+      try {
+        window.history.pushState({}, '', window.location.pathname);
+      } catch (e) {}
+      hideAllViews();
+      document.getElementById('view-create').classList.remove('hidden');
+    }
+
+    function openPollView(pollId) {
+      currentPollId = pollId;
+      hideAllViews();
+      document.getElementById('view-vote').classList.remove('hidden');
+      document.getElementById('vote-skeleton').classList.remove('hidden');
+      document.getElementById('vote-content').classList.add('hidden');
+      document.getElementById('vote-error').classList.add('hidden');
+
+      fetchPollData(pollId, false);
+
+      clearTimers();
+      autoRefreshInterval = setInterval(() => {
+        if (currentPollId && currentPollData && !isPollClosed(currentPollData)) {
           fetchPollData(currentPollId, false, true);
         }
+      }, 8000);
+    }
+
+    async function fetchPollData(pollId, manualToast = false, silent = false) {
+      try {
+        const res = await fetch(`${GAS_API_URL}?poll=${encodeURIComponent(pollId)}`);
+        const data = await res.json();
+
+        document.getElementById('vote-skeleton').classList.add('hidden');
+
+        if (data.error) {
+          document.getElementById('vote-error').classList.remove('hidden');
+          document.getElementById('vote-error-msg').textContent = data.error;
+          return;
+        }
+
+        currentPollData = data;
+        document.getElementById('vote-content').classList.remove('hidden');
+        renderPollUI(data);
+
+        if (manualToast) {
+          showToast(isPollClosed(data) ? '已開票！結果出爐 🎉' : '目前仍在投票中喔');
+        }
+      } catch (err) {
+        console.error(err);
+        if (!silent) {
+          document.getElementById('vote-skeleton').classList.add('hidden');
+          document.getElementById('vote-error').classList.remove('hidden');
+          document.getElementById('vote-error-msg').textContent = '無法讀取投票資料，請確認網路連線';
+        }
+      }
+    }
+
+    function isPollClosed(data) {
+      if (data.status === 'revealed') return true;
+      if (data.deadline && new Date() >= new Date(data.deadline)) return true;
+      return false;
+    }
+
+    function renderPollUI(data) {
+      document.getElementById('poll-title').textContent = data.title;
+
+      setDriveImage(document.getElementById('vote-img-A'), data.imgA);
+      setDriveImage(document.getElementById('vote-img-B'), data.imgB);
+
+      const closed = isPollClosed(data);
+      const myChoice = localStorage.getItem(`cream_poll_voted_${data.id}`);
+
+      document.getElementById('my-pick-A').classList.toggle('hidden', myChoice !== 'A');
+      document.getElementById('my-pick-B').classList.toggle('hidden', myChoice !== 'B');
+
+      if (closed) {
+        clearInterval(countdownInterval);
+
+        const statusBadge = document.getElementById('status-badge');
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-cream-espresso text-cream-card mb-3';
+        statusBadge.innerHTML = '<span>✦ 已正式開票</span>';
+
+        document.getElementById('countdown-label').textContent = '投票狀態';
+        document.getElementById('countdown-timer').textContent = '已結束並公開結果';
+
+        document.getElementById('btn-vote-A').classList.add('hidden');
+        document.getElementById('btn-vote-B').classList.add('hidden');
+        document.getElementById('waiting-notice').classList.add('hidden');
+
+        const vA = Number(data.votesA || 0);
+        const vB = Number(data.votesB || 0);
+        const total = vA + vB;
+        const pctA = total === 0 ? 0 : Math.round((vA / total) * 100);
+        const pctB = total === 0 ? 0 : 100 - pctA;
+
+        document.getElementById('result-A').classList.remove('hidden');
+        document.getElementById('result-B').classList.remove('hidden');
+        document.getElementById('total-votes-box').classList.remove('hidden');
+
+        document.getElementById('pct-A').textContent = `${pctA}%`;
+        document.getElementById('count-A').textContent = `${vA} 票`;
+        document.getElementById('pct-B').textContent = `${pctB}%`;
+        document.getElementById('count-B').textContent = `${vB} 票`;
+        document.getElementById('total-votes-num').textContent = total;
+
+        requestAnimationFrame(() => {
+          document.getElementById('bar-A').style.width = `${pctA}%`;
+          document.getElementById('bar-B').style.width = `${pctB}%`;
+        });
+
+        const cardA = document.getElementById('card-A');
+        const cardB = document.getElementById('card-B');
+        const winA = document.getElementById('winner-A');
+        const winB = document.getElementById('winner-B');
+
+        cardA.classList.remove('border-cream-terracotta', 'ring-2', 'ring-cream-terracotta/30', 'opacity-75');
+        cardB.classList.remove('border-cream-matcha', 'ring-2', 'ring-cream-matcha/30', 'opacity-75');
+        winA.classList.add('hidden');
+        winB.classList.add('hidden');
+
+        if (vA > vB) {
+          winA.textContent = '👑 最高票勝出';
+          winA.classList.remove('hidden');
+          cardA.classList.add('border-cream-terracotta', 'ring-2', 'ring-cream-terracotta/30');
+          cardB.classList.add('opacity-75');
+        } else if (vB > vA) {
+          winB.textContent = '👑 最高票勝出';
+          winB.classList.remove('hidden');
+          cardB.classList.add('border-cream-matcha', 'ring-2', 'ring-cream-matcha/30');
+          cardA.classList.add('opacity-75');
+        } else if (total > 0) {
+          winA.textContent = '🤝 平手';
+          winB.textContent = '🤝 平手';
+          winA.classList.remove('hidden');
+          winB.classList.remove('hidden');
+        }
+
+      } else {
+        const statusBadge = document.getElementById('status-badge');
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-cream-butter/80 text-cream-latteDark mb-3';
+        statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-cream-matcha animate-pulse"></span><span>投票進行中</span>';
+
+        document.getElementById('result-A').classList.add('hidden');
+        document.getElementById('result-B').classList.add('hidden');
+        document.getElementById('total-votes-box').classList.add('hidden');
+        document.getElementById('winner-A').classList.add('hidden');
+        document.getElementById('winner-B').classList.add('hidden');
+
+        if (myChoice) {
+          document.getElementById('btn-vote-A').classList.add('hidden');
+          document.getElementById('btn-vote-B').classList.add('hidden');
+          document.getElementById('waiting-notice').classList.remove('hidden');
+        } else {
+          document.getElementById('btn-vote-A').classList.remove('hidden');
+          document.getElementById('btn-vote-B').classList.remove('hidden');
+          document.getElementById('waiting-notice').classList.add('hidden');
+        }
+
+        startCountdown(data.deadline);
+      }
+    }
+
+    function setDriveImage(imgEl, url) {
+      if (!url) return;
+      if (imgEl.dataset.loadedUrl === url) return;
+      imgEl.dataset.loadedUrl = url;
+      imgEl.src = url;
+      imgEl.onerror = function() {
+        const match = url.match(/id=([^&]+)/);
+        if (match && !imgEl.dataset.retried) {
+          imgEl.dataset.retried = 'true';
+          imgEl.src = `https://lh3.googleusercontent.com/d/${match[1]}=s800`;
+        }
+      };
+    }
+
+    function startCountdown(deadlineStr) {
+      clearInterval(countdownInterval);
+      if (!deadlineStr) {
+        document.getElementById('countdown-timer').textContent = '無時間限制';
         return;
       }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+      const deadlineTime = new Date(deadlineStr).getTime();
 
-      const hh = String(hours).padStart(2, '0');
-      const mm = String(minutes).padStart(2, '0');
-      const ss = String(seconds).padStart(2, '0');
+      const updateTick = () => {
+        const now = Date.now();
+        const diff = deadlineTime - now;
 
-      document.getElementById('countdown-timer').textContent =
-        days > 0 ? `${days}天 ${hh}:${mm}:${ss}` : `${hh} : ${mm} : ${ss}`;
-    };
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          document.getElementById('countdown-timer').textContent = '00 : 00 : 00';
+          if (currentPollData) {
+            renderPollUI(currentPollData);
+            fetchPollData(currentPollId, false, true);
+          }
+          return;
+        }
 
-    updateTick();
-    countdownInterval = setInterval(updateTick, 1000);
-  }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
-  async function submitVote(choice) {
-    if (!currentPollId || !currentPollData) return;
+        const hh = String(hours).padStart(2, '0');
+        const mm = String(minutes).padStart(2, '0');
+        const ss = String(seconds).padStart(2, '0');
 
-    if (isPollClosed(currentPollData)) {
-      showToast('投票已經截止囉！');
-      renderPollUI(currentPollData);
-      return;
+        document.getElementById('countdown-timer').textContent =
+          days > 0 ? `${days}天 ${hh}:${mm}:${ss}` : `${hh} : ${mm} : ${ss}`;
+      };
+
+      updateTick();
+      countdownInterval = setInterval(updateTick, 1000);
     }
 
-    showLoading(`正在將票投給選項 ${choice}...`);
+    async function submitVote(choice) {
+      if (!currentPollId || !currentPollData) return;
 
-    try {
-      const res = await fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'vote',
-          pollId: currentPollId,
-          choice: choice
-        })
-      });
-
-      const result = await res.json();
-      hideLoading();
-
-      if (result.success) {
-        localStorage.setItem(`cream_poll_voted_${currentPollId}`, choice);
-        if (choice === 'A') currentPollData.votesA = Number(currentPollData.votesA || 0) + 1;
-        if (choice === 'B') currentPollData.votesB = Number(currentPollData.votesB || 0) + 1;
-
-        showToast(`成功投給選項 ${choice}！🎉`);
+      if (isPollClosed(currentPollData)) {
+        showToast('投票已經截止囉！');
         renderPollUI(currentPollData);
-      } else {
-        showToast(result.error || '投票失敗');
-        fetchPollData(currentPollId, false, true);
+        return;
       }
-    } catch (err) {
-      hideLoading();
-      console.error(err);
-      showToast('送出投票時發生網路錯誤');
-    }
-  }
 
-  function handleEasterEggClick() {
-    if (!currentPollId || !currentPollData) {
-      showToast('✦ 彩蛋提示：在投票頁面點擊這裡，房主可隨時提前開票！');
-      return;
-    }
-    if (isPollClosed(currentPollData)) {
-      showToast('這場投票已經開票完畢囉 ✨');
-      return;
-    }
-    const modal = document.getElementById('admin-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
+      showLoading(`正在將票投給選項 ${choice}...`);
 
-  function closeAdminModal() {
-    const modal = document.getElementById('admin-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'vote',
+            pollId: currentPollId,
+            choice: choice
+          })
+        });
 
-  async function revealPollNow() {
-    closeAdminModal();
-    if (!currentPollId) return;
+        const result = await res.json();
+        hideLoading();
 
-    showLoading('正在結算票數並公開結果...');
+        if (result.success) {
+          localStorage.setItem(`cream_poll_voted_${currentPollId}`, choice);
+          if (choice === 'A') currentPollData.votesA = Number(currentPollData.votesA || 0) + 1;
+          if (choice === 'B') currentPollData.votesB = Number(currentPollData.votesB || 0) + 1;
 
-    try {
-      const res = await fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'reveal',
-          pollId: currentPollId
-        })
-      });
-
-      const result = await res.json();
-      hideLoading();
-
-      if (result.success) {
-        showToast('已提前開票！結果正式揭曉 🎊');
-        await fetchPollData(currentPollId, false, true);
-      } else {
-        showToast('開票失敗，請稍後再試');
+          showToast(`成功投給選項 ${choice}！🎉`);
+          renderPollUI(currentPollData);
+        } else {
+          showToast(result.error || '投票失敗');
+          fetchPollData(currentPollId, false, true);
+        }
+      } catch (err) {
+        hideLoading();
+        console.error(err);
+        showToast('送出投票時發生網路錯誤');
       }
-    } catch (err) {
-      hideLoading();
-      console.error(err);
-      showToast('連線錯誤，無法完成開票');
     }
-  }
 
-  function hideAllViews() {
-    document.getElementById('view-create').classList.add('hidden');
-    document.getElementById('view-created').classList.add('hidden');
-    document.getElementById('view-vote').classList.add('hidden');
-  }
+    function handleEasterEggClick() {
+      if (!currentPollId || !currentPollData) {
+        showToast('✦ 彩蛋提示：在投票頁面點擊這裡，房主可隨時提前開票！');
+        return;
+      }
+      if (isPollClosed(currentPollData)) {
+        showToast('這場投票已經開票完畢囉 ✨');
+        return;
+      }
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-  function clearTimers() {
-    if (countdownInterval) clearInterval(countdownInterval);
-    if (autoRefreshInterval) clearInterval(autoRefreshInterval);
-  }
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-  function showLoading(text) {
-    document.getElementById('loading-text').textContent = text;
-    const el = document.getElementById('loading-overlay');
-    el.classList.remove('hidden');
-    el.classList.add('flex');
-  }
+    async function revealPollNow() {
+      closeAdminModal();
+      if (!currentPollId) return;
 
-  function hideLoading() {
-    const el = document.getElementById('loading-overlay');
-    el.classList.add('hidden');
-    el.classList.remove('flex');
-  }
+      showLoading('正在結算票數並公開結果...');
 
-  let toastTimer = null;
-  function showToast(message) {
-    const toast = document.getElementById('toast');
-    document.getElementById('toast-msg').textContent = message;
-    toast.classList.remove('opacity-0', '-translate-y-2');
-    toast.classList.add('opacity-100', 'translate-y-0');
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'reveal',
+            pollId: currentPollId
+          })
+        });
 
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('opacity-100', 'translate-y-0');
-      toast.classList.add('opacity-0', '-translate-y-2');
-    }, 2800);
-  }
+        const result = await res.json();
+        hideLoading();
 
-  function copyToClipboard(text, successMsg) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => {
+        if (result.success) {
+          showToast('已提前開票！結果正式揭曉 🎊');
+          await fetchPollData(currentPollId, false, true);
+        } else {
+          showToast('開票失敗，請稍後再試');
+        }
+      } catch (err) {
+        hideLoading();
+        console.error(err);
+        showToast('連線錯誤，無法完成開票');
+      }
+    }
+
+    function hideAllViews() {
+      document.getElementById('view-create').classList.add('hidden');
+      document.getElementById('view-created').classList.add('hidden');
+      document.getElementById('view-vote').classList.add('hidden');
+    }
+
+    function clearTimers() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+    }
+
+    function showLoading(text) {
+      document.getElementById('loading-text').textContent = text;
+      const el = document.getElementById('loading-overlay');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function hideLoading() {
+      const el = document.getElementById('loading-overlay');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
         showToast(successMsg);
-      }).catch(() => fallbackCopy(text, successMsg));
-    } else {
-      fallbackCopy(text, successMsg);
+      } catch (e) {
+        showToast('複製失敗，請手動選取網址複製');
+      }
+      document.body.removeChild(textarea);
     }
-  }
-
-  function fallbackCopy(text, successMsg) {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-      document.execCommand('copy');
-      showToast(successMsg);
-    } catch (e) {
-      showToast('複製失敗，請手動選取網址複製');
-    }
-    document.body.removeChild(textarea);
-  }
-</script>
+  </script>
+</body>
+</html>
