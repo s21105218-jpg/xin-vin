@@ -1,83 +1,89 @@
-<!-- Tailwind CSS & Google Fonts (Zen Maru Gothic + Noto Sans TC) -->
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>今日選哪個？｜日式奶油風二選一投票所</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Zen Maru Gothic + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: {
-          sans: ['"Noto Sans TC"', 'sans-serif'],
-          maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
-        },
-        colors: {
-          cream: {
-            bg: '#FAF6F0',
-            card: '#FFFDF9',
-            soft: '#F4ECE1',
-            border: '#E8DCCB',
-            latte: '#B88B58',
-            latteDark: '#9E7343',
-            espresso: '#4A3F35',
-            taupe: '#8C7D70',
-            terracotta: '#D98A6C',
-            matcha: '#869F82',
-            butter: '#F6E4C1'
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              bg: '#FAF6F0',
+              card: '#FFFDF9',
+              soft: '#F4ECE1',
+              border: '#E8DCCB',
+              latte: '#B88B58',
+              latteDark: '#9E7343',
+              espresso: '#4A3F35',
+              taupe: '#8C7D70',
+              terracotta: '#D98A6C',
+              matcha: '#869F82',
+              butter: '#F6E4C1'
+            }
+          },
+          boxShadow: {
+            'cream': '0 14px 34px -10px rgba(139, 115, 85, 0.12)',
+            'polaroid': '0 6px 18px -4px rgba(74, 63, 53, 0.08)',
           }
-        },
-        boxShadow: {
-          'cream': '0 14px 34px -10px rgba(139, 115, 85, 0.12)',
-          'polaroid': '0 6px 18px -4px rgba(74, 63, 53, 0.08)',
         }
       }
     }
-  }
-</script>
+  </script>
 
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    background-color: #FAF6F0;
-    background-image: radial-gradient(#E5D8C5 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: #4A3F35;
-    font-family: "Noto Sans TC", sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
+  <style>
+    body {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(#E5D8C5 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #4A3F35;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  .polaroid-slot {
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .polaroid-slot:active {
-    transform: scale(0.98);
-  }
+    .polaroid-slot {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-slot:active {
+      transform: scale(0.98);
+    }
 
-  .bar-fill {
-    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  input[type="file"] {
-    display: none;
-  }
+    input[type="file"] {
+      display: none;
+    }
 
-  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-    opacity: 0.6;
-    cursor: pointer;
-  }
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      opacity: 0.6;
+      cursor: pointer;
+    }
 
-  @keyframes floatSlow {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
-  }
-  .animate-float {
-    animation: floatSlow 3s ease-in-out infinite;
-  }
-</style>
-
-<div class="min-h-screen flex flex-col items-center justify-between py-6 px-4 sm:py-10">
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-6 px-4 sm:py-10">
 
   <!-- Toast 通知氣泡 -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
@@ -102,17 +108,17 @@
         <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-full bg-cream-butter text-cream-latteDark">
           ✦ 房主管理彩蛋
         </span>
-        <button onclick="closeAdminModal()" class="text-cream-taupe hover:text-cream-espresso text-lg leading-none p-1">✕</button>
+        <button type="button" onclick="closeAdminModal()" class="text-cream-taupe hover:text-cream-espresso text-lg leading-none p-1">✕</button>
       </div>
       <h3 class="font-maru font-bold text-xl text-cream-espresso mb-2">要提前結束並開票嗎？</h3>
       <p class="text-sm text-cream-taupe leading-relaxed mb-5">
         按下確認後，系統會立即鎖定目前票數並公開投票結果，所有朋友都能看到最終勝負。
       </p>
       <div class="flex gap-2.5">
-        <button onclick="closeAdminModal()" class="flex-1 py-2.5 px-4 rounded-2xl border border-cream-border text-sm font-medium text-cream-taupe hover:bg-cream-soft transition">
+        <button type="button" onclick="closeAdminModal()" class="flex-1 py-2.5 px-4 rounded-2xl border border-cream-border text-sm font-medium text-cream-taupe hover:bg-cream-soft transition">
           再等一下
         </button>
-        <button onclick="revealPollNow()" class="flex-1 py-2.5 px-4 rounded-2xl bg-cream-latte hover:bg-cream-latteDark text-white text-sm font-bold shadow-sm transition">
+        <button type="button" onclick="revealPollNow()" class="flex-1 py-2.5 px-4 rounded-2xl bg-cream-latte hover:bg-cream-latteDark text-white text-sm font-bold shadow-sm transition">
           立即開票 ✨
         </button>
       </div>
@@ -131,6 +137,7 @@
 
       <!-- 右上角隱藏彩蛋按鈕 -->
       <button 
+        type="button"
         id="easter-egg-btn"
         onclick="handleEasterEggClick()"
         title="房主彩蛋"
@@ -208,49 +215,4 @@
             <input id="file-B" type="file" accept="image/*" onchange="handleImageSelect(event, 'B')" />
             <div onclick="document.getElementById('file-B').click()" class="polaroid-slot cursor-pointer bg-cream-bg/60 border-2 border-dashed border-cream-border hover:border-cream-matcha rounded-2xl p-2.5 flex flex-col items-center">
               <div class="w-full aspect-square rounded-xl bg-cream-soft/70 overflow-hidden relative flex flex-col items-center justify-center">
-                <img id="preview-B" class="w-full h-full object-cover hidden" alt="選項 B 預覽" />
-                <div id="placeholder-B" class="flex flex-col items-center justify-center p-3 text-center">
-                  <div class="w-10 h-10 rounded-full bg-cream-card shadow-xs flex items-center justify-center text-cream-matcha mb-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <span class="text-xs font-bold text-cream-espresso">點擊拍照 / 選圖</span>
-                  <span class="text-[10px] text-cream-taupe mt-0.5">800×800 壓縮</span>
-                </div>
-                <span id="retake-B" class="hidden absolute bottom-2 right-2 bg-cream-espresso/75 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">重拍</span>
-              </div>
-              <div class="mt-2 flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-full bg-cream-matcha text-white font-maru font-bold text-xs flex items-center justify-center">B</span>
-                <span class="font-maru font-bold text-xs text-cream-espresso">選手 B</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 步驟 3：截止開票時間 -->
-      <div class="mb-6">
-        <label class="block font-maru font-bold text-sm text-cream-espresso mb-2">
-          <span class="inline-block w-5 h-5 rounded-full bg-cream-butter text-cream-latteDark text-xs text-center leading-5 mr-1">3</span>
-          設定自動開票時間
-        </label>
-        <input 
-          id="input-deadline" 
-          type="datetime-local" 
-          class="w-full bg-cream-bg/70 border border-cream-border focus:border-cream-latte focus:bg-white rounded-2xl px-4 py-2.5 text-sm text-cream-espresso outline-none transition"
-        />
-        <div class="flex flex-wrap gap-1.5 mt-2">
-          <button type="button" onclick="setQuickDeadline(5)" class="text-[11px] bg-cream-soft hover:bg-cream-butter/70 text-cream-taupe hover:text-cream-espresso px-2.5 py-1 rounded-full transition">+5 分鐘</button>
-          <button type="button" onclick="setQuickDeadline(15)" class="text-[11px] bg-cream-soft hover:bg-cream-butter/70 text-cream-taupe hover:text-cream-espresso px-2.5 py-1 rounded-full transition">+15 分鐘</button>
-          <button type="button" onclick="setQuickDeadline(60)" class="text-[11px] bg-cream-soft hover:bg-cream-butter/70 text-cream-taupe hover:text-cream-espresso px-2.5 py-1 rounded-full transition">+1 小時</button>
-          <button type="button" onclick="setQuickDeadline(180)" class="text-[11px] bg-cream-soft hover:bg-cream-butter/70 text-cream-taupe hover:text-cream-espresso px-2.5 py-1 rounded-full transition">+3 小時</button>
-        </div>
-      </div>
-
-      <!-- 送出按鈕 -->
-      <button 
-        onclick="createPoll()" 
-        class="w-full py-3.5 rounded-2xl bg-cream-latte hover:bg-cream-latteDark active:scale-[0.99] text-white font-maru font-bold text-base shadow-md transition flex items-center justify-center gap-2">
-        <span>建立專屬投票連結</span>
+                <img id="preview-B" class="w-full h-full object-cover hidden" alt="選項
