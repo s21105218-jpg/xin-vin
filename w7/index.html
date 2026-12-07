@@ -23,13 +23,13 @@
        3. 主色與按鈕配色：例如「米白底配莫蘭迪鼠尾草綠按鈕」
        ========================================================================== */
     :root {
-      --bg-cream: #FAF8F5;          /* 韓系奶油米白底色 */
+      --bg-cream: #FAF8F5;           /* 韓系奶油米白底色 */
       --bg-card: rgba(250, 248, 245, 0.94);
-      --primary-sage: #7E9680;      /* 莫蘭迪鼠尾草綠主色 */
-      --primary-sage-hover: #69806B;/* 按鈕懸停深鼠尾草綠 */
-      --text-espresso: #3E3A36;     /* 溫潤深焙咖啡字色 */
-      --text-muted: #847E78;        /* 輔助暖灰字色 */
-      --border-latte: #E5DFD6;      /* 拿鐵色細邊框 */
+      --primary-sage: #7E9680;       /* 莫蘭迪鼠尾草綠主色 */
+      --primary-sage-hover: #69806B; /* 按鈕懸停深鼠尾草綠 */
+      --text-espresso: #3E3A36;      /* 溫潤深焙咖啡字色 */
+      --text-muted: #847E78;         /* 輔助暖灰字色 */
+      --border-latte: #E5DFD6;       /* 拿鐵色細邊框 */
     }
 
     * {
@@ -56,7 +56,7 @@
       z-index: 1;
     }
 
-    /* 自訂按鈕與卡片樣式 */
+    /* 自訂按鈕與面板樣式 */
     .btn-primary {
       background-color: var(--primary-sage);
       color: #FFFFFF;
@@ -351,7 +351,7 @@
     // ==========================================================================
     // 【三、後端 API 串接規格（嚴格鎖定，不可修改變數名稱）】
     // ==========================================================================
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxp-MTMzV37M0SdRMVDWIJhcaBXtnhdK8C-v07iEU_nx0AGLBU_wANWB5EJbIWcIcMZ/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzkmhmad2yRx6G89MBO82JhYNZ5NblRwt76-kFOaC91KNPhVo0wj7OPOmICdGy2u2A6/exec";
 
     // ==========================================================================
     // 【一、我的自訂風格與色系設定（學生可在此修改網站標題與副標題）】
@@ -545,7 +545,6 @@
         await navigator.clipboard.writeText(window.location.href);
         showToast("✅ 已複製房間邀請連結，快傳給好友！");
       } catch (err) {
-        // 備援複製方式
         const dummy = document.createElement("input");
         document.body.appendChild(dummy);
         dummy.value = window.location.href;
@@ -565,7 +564,7 @@
     // 4. 拍照壓縮（Canvas 等比例縮放至最大邊長 800px，JPEG 0.75）與預覽發佈
     // ==========================================================================
     btnTriggerCamera.addEventListener("click", () => {
-      cameraInput.value = ""; // 清空以允許重複選擇同一檔案
+      cameraInput.value = "";
       cameraInput.click();
     });
 
@@ -713,7 +712,7 @@
         const data = await response.json();
 
         if (data && data.success && Array.isArray(data.pins)) {
-          // 若資料沒有任何變動，且目前有打開的 Popup，避免重新渲染打斷使用者觀看輪播
+          // 若資料沒有變動，避免重新渲染打斷正在觀看的 Popup 輪播
           const currentSignature = JSON.stringify(data.pins.map((p) => p.id));
           if (currentSignature === lastPinsSignature) {
             return;
@@ -732,7 +731,6 @@
       const clusters = clusterPinsByDistance(pins, 50);
 
       clusters.forEach((cluster) => {
-        // 最新的一張顯示在圓形圖釘封面
         const items = cluster.items;
         const latestPin = items[items.length - 1];
         const count = items.length;
@@ -761,7 +759,6 @@
           icon: customIcon
         });
 
-        // 綁定獨立 DOM 節點與防點擊穿透、自動輪播的 Popup
         bindCarouselPopup(marker, items);
         marker.addTo(pinLayerGroup);
       });
@@ -782,7 +779,6 @@
         closeButton: true
       });
 
-      // 動態建立該索引對應的 DOM 元素
       function buildPopupDomElement(index) {
         const item = items[index];
         const total = items.length;
@@ -792,7 +788,7 @@
         container.style.backgroundColor = "#FAF8F5";
         container.style.color = "#3E3A36";
 
-        // 阻擋點擊事件穿透到地圖底層（防止誤觸地圖移動打卡點）
+        // 阻擋點擊與滾動事件穿透到地圖底層
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);
 
@@ -806,7 +802,6 @@
         img.className = "w-full h-full object-cover";
         imgWrapper.appendChild(img);
 
-        // 若有多張照片，右上/左上顯示張數指示器
         if (total > 1) {
           const counterPill = document.createElement("span");
           counterPill.className = "absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-black/55 backdrop-blur-xs";
@@ -844,7 +839,7 @@
         infoBox.appendChild(metaRow);
         infoBox.appendChild(captionEl);
 
-        // 3. 若同地點超過 1 張，建立「◀ 上一張 / 下一張 ▶」手動切換按鈕列
+        // 3. 多張照片時提供「◀ 上一張 / 下一張 ▶」手動切換按鈕
         if (total > 1) {
           const navRow = document.createElement("div");
           navRow.className = "flex items-center justify-between gap-2 mt-3 pt-2.5 border-t";
@@ -866,7 +861,6 @@
           nextBtn.style.color = "#3E3A36";
           nextBtn.textContent = "下一張 ▶";
 
-          // 阻止按鈕點擊穿透並呼叫 popup.setContent() 更新
           L.DomEvent.on(prevBtn, "click", (ev) => {
             L.DomEvent.stop(ev);
             currentIndex = (currentIndex - 1 + total) % total;
@@ -890,7 +884,7 @@
         return container;
       }
 
-      // 啟動或重設每 2.5 秒自動輪播切換
+      // 每 2.5 秒自動輪播切換
       function resetAutoPlay() {
         if (carouselTimer) clearInterval(carouselTimer);
         if (items.length > 1) {
@@ -917,7 +911,7 @@
       });
     }
 
-    // HTML 字串跳脫防呆（用於 DivIcon 字串）
+    // HTML 字串跳脫防呆
     function escapeHtml(str) {
       if (!str) return "";
       return String(str)
