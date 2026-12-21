@@ -166,7 +166,7 @@
 
         .progress-bar-fill {
             height: 100%;
-            width: 37.5%; /* 6 out of 16 */
+            width: 43.75%; /* 7 out of 16 */
             background: linear-gradient(90deg, #E6A15C, #8AA888);
             border-radius: var(--radius-full);
             transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
@@ -442,7 +442,7 @@
             <div class="progress-box">
                 <div class="progress-header">
                     <span>闖關學習進度</span>
-                    <span><strong>6</strong> / 16 個關卡</span>
+                    <span><strong>7</strong> / 16 個關卡</span>
                 </div>
                 <div class="progress-bar-bg">
                     <div class="progress-bar-fill"></div>
@@ -546,18 +546,20 @@
                     </div>
                 </a>
 
-                <!-- 按鈕 8 至 16 (未解鎖) -->
-                <a href="javascript:void(0)" class="card locked" onclick="showLockedToast('Week 8')">
+                <!-- 按鈕 8 (已解鎖) -->
+                <a href="w8/index.html" class="card unlocked">
                     <div class="card-header">
                         <span class="week-tag">Week 08</span>
-                        <span class="lock-icon">🔒</span>
+                        <span style="color: var(--accent-green); font-size: 0.75rem; font-weight: 600;">● 已開放</span>
                     </div>
                     <div class="card-title">Week 8 - 電影搜尋引擎</div>
                     <div class="card-footer">
-                        <span>尚待解鎖</span>
+                        <span>開啟頁面</span>
+                        <div class="action-icon">➔</div>
                     </div>
                 </a>
 
+                <!-- 按鈕 9 至 16 (未解鎖) -->
                 <a href="javascript:void(0)" class="card locked" onclick="showLockedToast('Week 9')">
                     <div class="card-header">
                         <span class="week-tag">Week 09</span>
