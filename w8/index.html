@@ -1,1605 +1,915 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我們的日和 | Our Hiyori</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Serif TC, Noto Sans TC, Cormorant Garamond -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我們的日和 Our Hiyori | 全雲端同步升級版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFDF9;
+      --bg-soft: #F3ECE1;
+      --coffee: #6B4F3A;
+      --coffee-dark: #4A3525;
+      --coffee-light: #A68A74;
+      --border: #E5D9C8;
+      --sage: #7D9378;
+      --terracotta: #C26D53;
+      --shadow: 0 6px 20px rgba(74, 53, 37, 0.06);
+      --radius: 16px;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#FAF6F0',
-                        linen: '#F3ECE1',
-                        warmwhite: '#FFFDF9',
-                        coffee: '#6F5849',
-                        coffeeDark: '#564336',
-                        mocha: '#8C7A6B',
-                        milktea: '#E4D8C8',
-                        sage: '#8AA888',
-                        sageDark: '#739171',
-                        sageLight: '#E8F0E7',
-                        caramel: '#B89172',
-                    },
-                    fontFamily: {
-                        serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'serif'],
-                        eng: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <style>
-        body {
-            background-color: #FAF6F0;
-            background-image: radial-gradient(#E4D8C8 0.7px, transparent 0.7px);
-            background-size: 24px 24px;
-            color: #6F5849;
-            font-family: 'Noto Sans TC', sans-serif;
-            letter-spacing: 0.02em;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--coffee-dark);
+      line-height: 1.65;
+      padding: 20px 14px 72px;
+      background-image: radial-gradient(rgba(166, 138, 116, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
 
-        .hiyori-card {
-            background-color: #FFFDF9;
-            border: 1px solid #E4D8C8;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(111, 88, 73, 0.045);
-        }
+    .container { max-width: 880px; margin: 0 auto; }
 
-        .hiyori-input {
-            background-color: #FAF6F0;
-            border: 1px solid #E4D8C8;
-            border-radius: 10px;
-            padding: 0.55rem 0.85rem;
-            color: #564336;
-            font-size: 0.9rem;
-            outline: none;
-            transition: all 0.2s ease;
-        }
+    header {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
 
-        .hiyori-input:focus {
-            background-color: #FFFDF9;
-            border-color: #8AA888;
-            box-shadow: 0 0 0 3px rgba(138, 168, 136, 0.16);
-        }
+    header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--coffee-dark); }
+    header .en-sub { font-size: 0.78rem; letter-spacing: 0.2em; color: var(--coffee-light); margin-top: 2px; }
+    header .quote { font-size: 0.9rem; color: var(--coffee-light); margin-top: 10px; }
 
-        .btn-coffee {
-            background-color: #6F5849;
-            color: #FFFDF9;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-        .btn-coffee:hover {
-            background-color: #564336;
-            transform: translateY(-1px);
-        }
+    .top-bar { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .sync-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--bg-soft); font-size: 0.82rem; color: var(--coffee);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+    .dot.loading { background: #D9A05B; }
+    .dot.error { background: #C2594E; }
 
-        .btn-sage {
-            background-color: #8AA888;
-            color: #FFFDF9;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-        .btn-sage:hover {
-            background-color: #739171;
-            transform: translateY(-1px);
-        }
+    .author-bar { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .author-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--coffee);
+      padding: 5px 14px 5px 6px; border-radius: 999px; cursor: pointer; font-size: 0.88rem; transition: 0.2s;
+    }
+    .author-pill.active { background: var(--coffee); color: #FFFDF9; border-color: var(--coffee); }
 
-        .btn-soft {
-            background-color: #F3ECE1;
-            color: #6F5849;
-            border: 1px solid #E4D8C8;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-        .btn-soft:hover {
-            background-color: #EAE0D2;
-        }
+    .avatar-sm {
+      width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
+      background: var(--bg-soft); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; overflow: hidden; flex-shrink: 0;
+    }
+    .avatar-sm img, .avatar-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .nav-tab {
-            position: relative;
-            color: #8C7A6B;
-            transition: color 0.25s ease;
-        }
-        .nav-tab.active {
-            color: #564336;
-            font-weight: 500;
-        }
-        .nav-tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 36px;
-            height: 2.5px;
-            background-color: #8AA888;
-            border-radius: 99px;
-        }
+    .avatar-lg {
+      width: 76px; height: 76px; border-radius: 50%; background: var(--bg-soft);
+      border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; overflow: hidden; flex-shrink: 0;
+    }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in {
-            animation: fadeInUp 0.35s ease forwards;
-        }
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+    .nav-tab {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--coffee);
+      padding: 10px 8px; border-radius: 12px; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: 0.2s;
+    }
+    .nav-tab.active { background: var(--coffee); color: #FFFDF9; border-color: var(--coffee); box-shadow: var(--shadow); }
 
-        .achieved-stamp {
-            border: 1.5px solid #8AA888;
-            color: #739171;
-            transform: rotate(-8deg);
-            font-family: 'Noto Serif TC', serif;
-            letter-spacing: 0.15em;
-            background-color: rgba(232, 240, 231, 0.9);
-        }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-        .polaroid-frame {
-            background: #FFFDF9;
-            padding: 10px 10px 16px 10px;
-            border: 1px solid #E4D8C8;
-            box-shadow: 0 3px 14px rgba(111, 88, 73, 0.05);
-            border-radius: 8px;
-        }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 1.12rem; color: var(--coffee-dark); margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
 
-        /* 同步呼吸燈 */
-        @keyframes softPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.55; transform: scale(0.92); }
-        }
-        .sync-dot-live {
-            animation: softPulse 2.4s ease-in-out infinite;
-        }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--bg-soft); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-box .num { font-size: 1.35rem; font-weight: 700; color: var(--coffee); }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--coffee-light); }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #FAF6F0; }
-        ::-webkit-scrollbar-thumb { background: #D7C8B5; border-radius: 99px; }
-    </style>
+    .partner-card { background: var(--bg-soft); border-radius: 14px; padding: 14px; display: flex; align-items: flex-start; gap: 14px; }
+    .partner-info { flex: 1; min-width: 0; }
+    .partner-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.84rem; color: var(--coffee-light); }
+
+    input, textarea, select {
+      font-family: inherit; font-size: 0.94rem; padding: 9px 12px;
+      border-radius: 10px; border: 1px solid var(--border); background: #FFF;
+      color: var(--coffee-dark); outline: none; width: 100%;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--coffee-light); }
+    textarea { min-height: 90px; resize: vertical; }
+
+    .btn {
+      background: var(--coffee); color: #FFFDF9; border: none; padding: 9px 18px;
+      border-radius: 10px; font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { background: var(--coffee-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-soft { background: var(--bg-card); color: var(--coffee-dark); border: 1px solid var(--border); }
+    .btn-danger { background: transparent; color: var(--terracotta); border: 1px solid #E5CFC8; }
+
+    .filter-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: transparent; color: var(--coffee); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--coffee); color: #FFF; border-color: var(--coffee); }
+
+    .list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .item-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #FFF; }
+    .item-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; color: var(--coffee-light); gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 2px 8px; border-radius: 999px; background: var(--bg-soft); color: var(--coffee);
+      font-size: 0.76rem; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .badge.private { background: #EFE3DF; color: #8C4A3B; }
+    .badge.done { background: #E3ECE1; color: #4A6644; }
+    .badge.lock { background: #EAE2D6; color: var(--coffee-light); }
+
+    .diary-content { white-space: pre-wrap; margin-top: 6px; font-size: 0.95rem; }
+    .diary-photo { margin-top: 10px; width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+    .preview-img { max-width: 180px; border-radius: 10px; margin-top: 6px; border: 1px solid var(--border); display: none; }
+
+    .progress-bar { width: 100%; height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin: 8px 0; display: flex; }
+    .progress-a { background: var(--coffee); height: 100%; transition: width 0.3s; }
+    .progress-b { background: var(--sage); height: 100%; transition: width 0.3s; }
+    .wish-contrib-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--coffee-light); margin-bottom: 10px; }
+
+    .history-list { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .history-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; background: var(--bg-cream); padding: 6px 10px; border-radius: 8px; gap: 8px;
+    }
+
+    .settle-box {
+      background: var(--bg-soft); border-radius: 12px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+
+    .empty { text-align: center; color: var(--coffee-light); padding: 24px 0; font-size: 0.9rem; }
+
+    /* PIN 驗證彈窗 */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(74, 53, 37, 0.45);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 12px 32px rgba(74, 53, 37, 0.18);
+    }
+    .modal-box h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--coffee-dark); }
+    .modal-box p { font-size: 0.85rem; color: var(--coffee-light); margin-bottom: 14px; }
+    .pin-input {
+      text-align: center; font-size: 1.4rem; letter-spacing: 0.4em; margin-bottom: 12px;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: center; }
+
+    @media (max-width: 640px) {
+      .grid-2, .stat-row { grid-template-columns: 1fr; }
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between pb-16">
-
-    <!-- 柔和提示通知 Toast -->
-    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-sm"></div>
-
-    <!-- 主容器 -->
-    <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
-
-        <!-- 頂部功能列：雲端同步狀態燈 & 撰寫人身分鎖定膠囊 -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-6">
-            <!-- 同步狀態指示燈 -->
-            <div id="sync-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-warmwhite border border-milktea text-[11px] text-mocha shadow-xs">
-                <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span id="sync-text">連線同步中...</span>
-            </div>
-
-            <!-- 當前鎖定撰寫人身分膠囊 -->
-            <button onclick="openIdentityModal(false)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-warmwhite border border-milktea hover:border-sage text-xs text-coffeeDark shadow-xs transition-all cursor-pointer">
-                <span id="header-avatar-slot" class="w-5 h-5 rounded-full overflow-hidden inline-flex items-center justify-center bg-linen text-[11px] shrink-0"></span>
-                <span id="current-user-pill">尚未鎖定身分</span>
-                <span class="text-[11px] text-mocha border-l border-milktea pl-2">切換 / 鎖定</span>
-            </button>
+<body>
+  <div class="container">
+    <header>
+      <h1>我們的日和</h1>
+      <div class="en-sub">OUR HIYORI</div>
+      <p class="quote">「日和」有晴朗、舒適的好日子之意。希望兩個人的每一天，都能成為值得收藏的好日子。</p>
+      <div class="top-bar">
+        <div class="sync-bar">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncText">準備連線至 Google 試算表...</span>
+          <button class="btn btn-soft btn-sm" style="border-radius:999px;" onclick="loadFromCloud()">重新同步</button>
         </div>
+      </div>
+      <div class="author-bar">
+        <span style="font-size:0.84rem;color:var(--coffee-light);">鎖定撰寫人：</span>
+        <button class="author-pill" id="btnAuthorA" onclick="requestSwitchAuthor('A')">
+          <span class="avatar-sm" id="pillAvatarA">🐻</span>
+          <span id="pillNameA">伴侶 A</span>
+          <span id="pillLockA" style="font-size:0.75rem;display:none;">🔒</span>
+        </button>
+        <button class="author-pill" id="btnAuthorB" onclick="requestSwitchAuthor('B')">
+          <span class="avatar-sm" id="pillAvatarB">🐰</span>
+          <span id="pillNameB">伴侶 B</span>
+          <span id="pillLockB" style="font-size:0.75rem;display:none;">🔒</span>
+        </button>
+      </div>
+    </header>
 
-        <!-- 頁首區塊 -->
-        <header class="text-center mb-7 sm:mb-9">
-            <p class="font-eng italic text-mocha tracking-[0.22em] text-sm sm:text-base mb-1">Our Hiyori</p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-medium text-coffeeDark tracking-[0.14em] mb-3.5">我們的日和</h1>
-            <div class="w-10 h-px bg-sage/70 mx-auto mb-3.5"></div>
-            <p class="font-serif text-xs sm:text-sm text-mocha leading-relaxed max-w-md mx-auto">
-                「日和」有晴朗、舒適的好日子之意。<br class="hidden sm:inline">
-                希望兩個人的每一天，都能成為值得收藏的好日子。
-            </p>
-        </header>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="start" onclick="switchTab('start')">我們的起點</button>
+      <button class="nav-tab" data-tab="diary" onclick="switchTab('diary')">時光日記</button>
+      <button class="nav-tab" data-tab="aa" onclick="switchTab('aa')">約會 AA 記帳</button>
+      <button class="nav-tab" data-tab="wish" onclick="switchTab('wish')">願望清單</button>
+    </nav>
 
-        <!-- 日系簡約標籤導覽列 -->
-        <nav class="flex items-center justify-center border-b border-milktea mb-8 overflow-x-auto" role="tablist">
-            <button onclick="switchTab('beginning')" id="tab-beginning" class="nav-tab active px-3.5 sm:px-6 py-3 text-xs sm:text-sm whitespace-nowrap">
-                我們的起點
-            </button>
-            <button onclick="switchTab('ledger')" id="tab-ledger" class="nav-tab px-3.5 sm:px-6 py-3 text-xs sm:text-sm whitespace-nowrap">
-                約會AA記帳
-            </button>
-            <button onclick="switchTab('diary')" id="tab-diary" class="nav-tab px-3.5 sm:px-6 py-3 text-xs sm:text-sm whitespace-nowrap">
-                時光日記
-            </button>
-            <button onclick="switchTab('wishlist')" id="tab-wishlist" class="nav-tab px-3.5 sm:px-6 py-3 text-xs sm:text-sm whitespace-nowrap">
-                願望清單
-            </button>
-        </nav>
-
-        <!-- ==================== 1. 我們的起點 ==================== -->
-        <section id="section-beginning" class="space-y-6 fade-in">
-            <div class="hiyori-card p-6 sm:p-8 text-center">
-                <p class="font-eng italic text-xs tracking-[0.2em] text-mocha mb-2">DAYS TOGETHER</p>
-                <div class="flex items-baseline justify-center gap-2.5 my-2">
-                    <span class="font-serif text-sm text-mocha">在一起的第</span>
-                    <span id="days-together" class="font-eng text-5xl sm:text-6xl font-medium text-sageDark">0</span>
-                    <span class="font-serif text-sm text-mocha">天</span>
-                </div>
-                <p id="anniversary-countdown" class="text-xs text-mocha mt-3 bg-linen/70 inline-block px-4 py-1.5 rounded-full">
-                    計算週年紀念日中...
-                </p>
-
-                <div class="border-t border-dashed border-milktea my-6"></div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-                    <div class="bg-cream/80 border border-milktea/70 rounded-xl p-4">
-                        <p class="text-[11px] text-mocha tracking-widest mb-1">相識至今</p>
-                        <p class="font-eng text-3xl text-coffeeDark font-medium"><span id="days-met">0</span> <span class="text-xs font-serif text-mocha">天</span></p>
-                        <p id="met-date-display" class="text-[11px] text-mocha/80 mt-1">----.--.--</p>
-                    </div>
-                    <div class="bg-cream/80 border border-milktea/70 rounded-xl p-4 flex flex-col items-center">
-                        <div id="bday-p1-avatar" class="w-10 h-10 rounded-full overflow-hidden border border-milktea bg-linen flex items-center justify-center text-lg mb-2">🐻</div>
-                        <p class="text-[11px] text-mocha tracking-widest mb-1"><span class="p1-name-text">熊熊</span> 的生日</p>
-                        <p class="font-eng text-3xl text-coffeeDark font-medium"><span id="p1-bday-left">0</span> <span class="text-xs font-serif text-mocha">天後</span></p>
-                        <p id="p1-bday-display" class="text-[11px] text-mocha/80 mt-1">-- 月 -- 日</p>
-                    </div>
-                    <div class="bg-cream/80 border border-milktea/70 rounded-xl p-4 flex flex-col items-center">
-                        <div id="bday-p2-avatar" class="w-10 h-10 rounded-full overflow-hidden border border-milktea bg-linen flex items-center justify-center text-lg mb-2">🐰</div>
-                        <p class="text-[11px] text-mocha tracking-widest mb-1"><span class="p2-name-text">兔兔</span> 的生日</p>
-                        <p class="font-eng text-3xl text-coffeeDark font-medium"><span id="p2-bday-left">0</span> <span class="text-xs font-serif text-mocha">天後</span></p>
-                        <p id="p2-bday-display" class="text-[11px] text-mocha/80 mt-1">-- 月 -- 日</p>
-                    </div>
-                </div>
+    <!-- 1. 我們的起點（含個人頭像上傳、姓名雲端同步與 4 碼 PIN 鎖） -->
+    <section class="panel active" id="panel-start">
+      <div class="card">
+        <h2>我們的小檔案、頭像與 4 碼 PIN 鎖</h2>
+        <div class="grid-2">
+          <div class="partner-card">
+            <div class="avatar-lg" id="profileAvatarA">🐻</div>
+            <div class="partner-info">
+              <div class="field" style="margin-bottom:8px;">
+                <label>伴侶 A 暱稱（同步雲端）</label>
+                <input type="text" id="nameInputA" value="伴侶 A" onchange="saveProfile()" />
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label>4 碼簡易 PIN 鎖（選填）</label>
+                <input type="password" id="pinInputA" maxlength="4" inputmode="numeric" placeholder="留空代表不設鎖" onchange="savePin('A')" />
+              </div>
+              <div class="partner-actions">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  上傳照片
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event, 'A')" />
+                </label>
+                <button class="btn btn-soft btn-sm" onclick="removeAvatar('A')">恢復預設</button>
+              </div>
             </div>
+          </div>
 
-            <!-- 編輯紀念日與雙方暱稱/頭像/PIN鎖設定 -->
-            <div class="hiyori-card p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 class="font-serif text-base font-medium text-coffeeDark">編輯紀念日、雙方頭像、暱稱與 PIN 鎖</h2>
-                    <span class="text-[11px] text-sageDark">儲存後自動同步雙方裝置</span>
-                </div>
-                <form onsubmit="saveProfile(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">相識日期</label>
-                            <input type="date" id="input-met-date" required class="hiyori-input w-full">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">交往紀念日</label>
-                            <input type="date" id="input-love-date" required class="hiyori-input w-full">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-dashed border-milktea">
-                        <div class="space-y-2.5 bg-cream/60 p-3.5 rounded-xl border border-milktea/70">
-                            <p class="text-xs font-medium text-coffeeDark">伴侶 A 設定</p>
-                            <!-- 頭像上傳與預覽 -->
-                            <div class="flex items-center gap-3 pb-1">
-                                <div id="preview-p1-avatar" class="w-14 h-14 rounded-full overflow-hidden border-2 border-milktea bg-warmwhite flex items-center justify-center text-2xl shrink-0 shadow-xs">🐻</div>
-                                <div class="flex flex-col gap-1.5">
-                                    <label class="btn-soft px-3 py-1 text-[11px] cursor-pointer text-center">
-                                        上傳 / 更換照片
-                                        <input type="file" accept="image/*" onchange="handleAvatarUpload(event, 'p1')" class="hidden">
-                                    </label>
-                                    <button type="button" id="remove-p1-avatar-btn" onclick="removeAvatar('p1')" class="text-[11px] text-mocha hover:text-coffeeDark underline text-left hidden">移除照片（恢復預設）</button>
-                                </div>
-                            </div>
-                            <div class="flex gap-2">
-                                <input type="text" id="input-p1-emoji" maxlength="2" placeholder="🐻" class="hiyori-input w-12 text-center">
-                                <input type="text" id="input-p1-name" maxlength="10" required placeholder="暱稱" class="hiyori-input flex-1">
-                            </div>
-                            <input type="date" id="input-p1-bday" required class="hiyori-input w-full">
-                            <input type="password" id="input-p1-pin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="選填：4 碼簡易 PIN 鎖（保護隱藏日記）" class="hiyori-input w-full text-xs">
-                        </div>
-                        <div class="space-y-2.5 bg-cream/60 p-3.5 rounded-xl border border-milktea/70">
-                            <p class="text-xs font-medium text-coffeeDark">伴侶 B 設定</p>
-                            <!-- 頭像上傳與預覽 -->
-                            <div class="flex items-center gap-3 pb-1">
-                                <div id="preview-p2-avatar" class="w-14 h-14 rounded-full overflow-hidden border-2 border-milktea bg-warmwhite flex items-center justify-center text-2xl shrink-0 shadow-xs">🐰</div>
-                                <div class="flex flex-col gap-1.5">
-                                    <label class="btn-soft px-3 py-1 text-[11px] cursor-pointer text-center">
-                                        上傳 / 更換照片
-                                        <input type="file" accept="image/*" onchange="handleAvatarUpload(event, 'p2')" class="hidden">
-                                    </label>
-                                    <button type="button" id="remove-p2-avatar-btn" onclick="removeAvatar('p2')" class="text-[11px] text-mocha hover:text-coffeeDark underline text-left hidden">移除照片（恢復預設）</button>
-                                </div>
-                            </div>
-                            <div class="flex gap-2">
-                                <input type="text" id="input-p2-emoji" maxlength="2" placeholder="🐰" class="hiyori-input w-12 text-center">
-                                <input type="text" id="input-p2-name" maxlength="10" required placeholder="暱稱" class="hiyori-input flex-1">
-                            </div>
-                            <input type="date" id="input-p2-bday" required class="hiyori-input w-full">
-                            <input type="password" id="input-p2-pin" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="選填：4 碼簡易 PIN 鎖（保護隱藏日記）" class="hiyori-input w-full text-xs">
-                        </div>
-                    </div>
-                    <div class="text-right pt-2">
-                        <button type="submit" class="btn-coffee px-6 py-2.5 text-sm font-medium">
-                            儲存並同步
-                        </button>
-                    </div>
-                </form>
+          <div class="partner-card">
+            <div class="avatar-lg" id="profileAvatarB">🐰</div>
+            <div class="partner-info">
+              <div class="field" style="margin-bottom:8px;">
+                <label>伴侶 B 暱稱（同步雲端）</label>
+                <input type="text" id="nameInputB" value="伴侶 B" onchange="saveProfile()" />
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label>4 碼簡易 PIN 鎖（選填）</label>
+                <input type="password" id="pinInputB" maxlength="4" inputmode="numeric" placeholder="留空代表不設鎖" onchange="savePin('B')" />
+              </div>
+              <div class="partner-actions">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  上傳照片
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event, 'B')" />
+                </label>
+                <button class="btn btn-soft btn-sm" onclick="removeAvatar('B')">恢復預設</button>
+              </div>
             </div>
-        </section>
-
-        <!-- ==================== 2. 約會AA記帳 ==================== -->
-        <section id="section-ledger" class="space-y-6 hidden fade-in">
-            <div class="hiyori-card p-5 sm:p-6 bg-linen/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <p class="text-[11px] text-mocha tracking-widest mb-1">目前結算狀態</p>
-                    <p id="ledger-status-text" class="font-serif text-lg sm:text-xl font-medium text-coffeeDark">
-                        目前互不相欠，兩清 ✨
-                    </p>
-                </div>
-                <button id="ledger-settle-btn" onclick="openSettleConfirm()" class="btn-sage px-4 py-2 text-xs sm:text-sm shrink-0 hidden">
-                    一鍵結清
-                </button>
-            </div>
-
-            <div class="hiyori-card p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 class="font-serif text-base font-medium text-coffeeDark">記下一筆約會支出</h2>
-                    <span class="text-[11px] text-mocha">先付者已自動帶入當前鎖定身分</span>
-                </div>
-                <form onsubmit="addExpense(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">日期</label>
-                            <input type="date" id="ledger-date" required class="hiyori-input w-full">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs text-mocha mb-1">項目名稱</label>
-                            <input type="text" id="ledger-title" placeholder="例如：手沖咖啡與巴斯克蛋糕" required class="hiyori-input w-full">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">金額 (TWD)</label>
-                            <input type="number" id="ledger-amount" placeholder="520" min="1" step="1" required class="hiyori-input w-full">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">誰先付錢</label>
-                            <select id="ledger-payer" class="hiyori-input w-full">
-                                <option value="p1" class="p1-name-option">熊熊</option>
-                                <option value="p2" class="p2-name-option">兔兔</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">分帳方式</label>
-                            <select id="ledger-split" class="hiyori-input w-full">
-                                <option value="half">AA 一人一半</option>
-                                <option value="treat">幫對方全出（不計欠款）</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="text-right pt-1">
-                        <button type="submit" class="btn-coffee px-6 py-2.5 text-sm">
-                            ＋ 新增支出
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="hiyori-card p-5 sm:p-6">
-                <div class="flex items-center justify-between border-b border-dashed border-milktea pb-3 mb-4">
-                    <h3 class="font-serif text-base font-medium text-coffeeDark">帳目明細</h3>
-                    <span id="ledger-count" class="text-xs text-mocha">0 筆紀錄</span>
-                </div>
-                <div id="ledger-list" class="divide-y divide-milktea/60"></div>
-            </div>
-        </section>
-
-        <!-- ==================== 3. 時光日記 (含個人隱藏日記) ==================== -->
-        <section id="section-diary" class="space-y-6 hidden fade-in">
-            <!-- 撰寫日記表單 -->
-            <div class="hiyori-card p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <h2 class="font-serif text-base font-medium text-coffeeDark">寫下今天的日和回憶</h2>
-                    <span id="diary-writer-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-sageLight text-sageDark font-medium">撰寫人：熊熊</span>
-                </div>
-                <form onsubmit="addDiary(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">日期</label>
-                            <input type="date" id="diary-date" required class="hiyori-input w-full">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">時間</label>
-                            <input type="time" id="diary-time" class="hiyori-input w-full">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">隱私設定</label>
-                            <select id="diary-privacy" class="hiyori-input w-full">
-                                <option value="public">🌿 公開共享（兩人可見）</option>
-                                <option value="private">🔒 個人隱藏日記（僅自己可見）</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">地點</label>
-                            <input type="text" id="diary-location" placeholder="例如：台南・赤崁街角咖啡" class="hiyori-input w-full">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-mocha mb-1">標題（選填）</label>
-                            <input type="text" id="diary-title" placeholder="例如：午後的光影與拿鐵" class="hiyori-input w-full">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs text-mocha mb-1">日記文字</label>
-                        <textarea id="diary-content" rows="3" required placeholder="記錄下今天的小確幸、聊過的天，或是只留給自己的悄悄話..." class="hiyori-input w-full resize-none leading-relaxed"></textarea>
-                    </div>
-
-                    <div class="bg-cream/90 border border-dashed border-milktea rounded-xl p-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs font-medium text-coffeeDark cursor-pointer flex items-center gap-2">
-                                <span class="btn-soft px-3 py-1.5 text-xs">選擇照片或影片</span>
-                                <input type="file" id="diary-media" accept="image/*,video/*" onchange="handleMediaPreview(event)" class="hidden">
-                            </label>
-                            <span class="text-[11px] text-mocha">照片自動壓縮同步雲端；影片僅限當次預覽</span>
-                        </div>
-                        <div id="diary-media-preview" class="hidden mt-3"></div>
-                    </div>
-
-                    <div class="text-right pt-1">
-                        <button type="submit" class="btn-coffee px-6 py-2.5 text-sm">
-                            收進時光日記
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- 篩選分頁：全部共享 / 我的隱藏日記 -->
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                    <button onclick="setDiaryFilter('public')" id="diary-filter-public" class="btn-sage px-4 py-1.5 text-xs font-medium">
-                        🌿 全部共享
-                    </button>
-                    <button onclick="setDiaryFilter('private')" id="diary-filter-private" class="btn-soft px-4 py-1.5 text-xs font-medium">
-                        🔒 我的隱藏日記
-                    </button>
-                </div>
-                <span id="diary-count-label" class="text-xs text-mocha">0 篇</span>
-            </div>
-
-            <!-- 時間軸卡片列表 -->
-            <div class="space-y-5" id="diary-list"></div>
-        </section>
-
-        <!-- ==================== 4. 願望清單 (含雙方投入金額詳細明細) ==================== -->
-        <section id="section-wishlist" class="space-y-6 hidden fade-in">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 class="font-serif text-lg font-medium text-coffeeDark">我們的共同願望</h2>
-                    <p class="text-xs text-mocha mt-0.5">點擊卡片內的「明細」即可查看雙方各自投入金額、佔比與歷史紀錄。</p>
-                </div>
-                <button onclick="openWishModal()" class="btn-coffee px-4 py-2 text-xs sm:text-sm shrink-0">
-                    ＋ 新增願望
-                </button>
-            </div>
-
-            <div id="wish-grid" class="grid grid-cols-1 gap-5"></div>
-        </section>
-    </div>
-
-    <!-- 頁尾 -->
-    <footer class="max-w-3xl mx-auto px-4 mt-14 text-center">
-        <div class="w-8 h-px bg-milktea mx-auto mb-3"></div>
-        <p class="font-eng italic text-xs text-mocha tracking-wider">Our Hiyori — Everyday is worth keeping.</p>
-        <p class="text-[11px] text-mocha/70 mt-1">所有紀錄皆自動同步並受撰寫人身分保護</p>
-    </footer>
-
-    <!-- ==================== 彈跳視窗 (Modals) ==================== -->
-
-    <!-- 1. 選擇與鎖定撰寫人身分 Modal -->
-    <div id="identity-modal" class="fixed inset-0 bg-coffeeDark/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="hiyori-card w-full max-w-sm p-6 text-center fade-in">
-            <p class="font-eng italic text-xs tracking-[0.2em] text-mocha mb-1">WELCOME TO OUR HIYORI</p>
-            <h3 class="font-serif text-xl font-medium text-coffeeDark mb-1.5">請問今天是誰登入呢？</h3>
-            <p class="text-xs text-mocha mb-5">鎖定身分後，新增的記帳、日記與存錢紀錄會自動署名並保護你的隱藏日記。</p>
-
-            <div class="grid grid-cols-2 gap-3 mb-4">
-                <button onclick="selectIdentity('p1')" class="p-4 rounded-2xl border border-milktea bg-cream hover:border-sage hover:bg-sageLight/40 transition-all text-center cursor-pointer flex flex-col items-center">
-                    <div id="id-p1-avatar" class="w-16 h-16 rounded-full overflow-hidden border-2 border-milktea bg-warmwhite flex items-center justify-center text-3xl mb-2 shadow-xs">🐻</div>
-                    <div id="id-p1-name" class="font-serif text-sm font-medium text-coffeeDark">熊熊</div>
-                    <div id="id-p1-lock-hint" class="text-[10px] text-mocha mt-1">點擊鎖定身分</div>
-                </button>
-                <button onclick="selectIdentity('p2')" class="p-4 rounded-2xl border border-milktea bg-cream hover:border-sage hover:bg-sageLight/40 transition-all text-center cursor-pointer flex flex-col items-center">
-                    <div id="id-p2-avatar" class="w-16 h-16 rounded-full overflow-hidden border-2 border-milktea bg-warmwhite flex items-center justify-center text-3xl mb-2 shadow-xs">🐰</div>
-                    <div id="id-p2-name" class="font-serif text-sm font-medium text-coffeeDark">兔兔</div>
-                    <div id="id-p2-lock-hint" class="text-[10px] text-mocha mt-1">點擊鎖定身分</div>
-                </button>
-            </div>
-
-            <!-- PIN 碼驗證區 (有設定 PIN 時顯示) -->
-            <div id="pin-verify-box" class="hidden pt-3 border-t border-dashed border-milktea text-left">
-                <label id="pin-verify-label" class="block text-xs text-coffeeDark mb-1.5 text-center">請輸入 4 碼簡易 PIN 鎖</label>
-                <div class="flex gap-2">
-                    <input type="password" id="pin-verify-input" maxlength="4" inputmode="numeric" placeholder="••••" class="hiyori-input flex-1 text-center tracking-[0.5em]">
-                    <button type="button" onclick="confirmPinUnlock()" class="btn-sage px-4 py-2 text-xs font-medium">解鎖</button>
-                </div>
-                <p id="pin-error-msg" class="text-[11px] text-rose-500 text-center mt-1.5 hidden">PIN 碼不正確，請再試一次</p>
-            </div>
-
-            <button id="identity-close-btn" onclick="closeModal('identity-modal')" class="mt-4 text-xs text-mocha underline hidden">取消關閉</button>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- 2. 新增 / 編輯願望 Modal -->
-    <div id="wish-modal" class="fixed inset-0 bg-coffeeDark/35 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-        <div class="hiyori-card w-full max-w-md p-6 fade-in">
-            <h3 id="wish-modal-title" class="font-serif text-lg font-medium text-coffeeDark mb-4">新增共同願望</h3>
-            <form onsubmit="saveWish(event)" class="space-y-3.5">
-                <input type="hidden" id="wish-edit-id">
-                <div>
-                    <label class="block text-xs text-mocha mb-1">願望名稱</label>
-                    <input type="text" id="wish-name" required placeholder="例如：一起去京都看楓葉" class="hiyori-input w-full">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs text-mocha mb-1">分類標籤</label>
-                        <select id="wish-category" class="hiyori-input w-full">
-                            <option value="旅行">旅行</option>
-                            <option value="居家">居家</option>
-                            <option value="美食">美食</option>
-                            <option value="日常">日常</option>
-                            <option value="紀念">紀念</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-mocha mb-1">目標金額 (TWD)</label>
-                        <input type="number" id="wish-target" required min="1" step="1" placeholder="30000" class="hiyori-input w-full">
-                    </div>
-                </div>
-                <div class="flex justify-end gap-2.5 pt-3">
-                    <button type="button" onclick="closeModal('wish-modal')" class="btn-soft px-4 py-2 text-sm">取消</button>
-                    <button type="submit" class="btn-coffee px-5 py-2 text-sm">儲存願望</button>
-                </div>
-            </form>
+      <div class="card">
+        <h2>重要紀念日（同步至雲端試算表）</h2>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num" id="daysTogether">-</div><div class="lbl">在一起第幾天</div></div>
+          <div class="stat-box"><div class="num" id="daysMet">-</div><div class="lbl">相識第幾天</div></div>
+          <div class="stat-box"><div class="num" id="nextAnniv">-</div><div class="lbl">距離下次紀念日</div></div>
         </div>
-    </div>
-
-    <!-- 3. 願望存一筆金額 Modal (紀錄誰存的、日期、金額、備註) -->
-    <div id="deposit-modal" class="fixed inset-0 bg-coffeeDark/35 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-        <div class="hiyori-card w-full max-w-sm p-6 fade-in">
-            <h3 class="font-serif text-base font-medium text-coffeeDark mb-1">為願望存一筆</h3>
-            <p id="deposit-wish-name" class="text-xs text-mocha mb-4"></p>
-            <form onsubmit="confirmDeposit(event)" class="space-y-3">
-                <input type="hidden" id="deposit-wish-id">
-                <div class="text-xs bg-sageLight/70 text-sageDark px-3 py-2 rounded-lg">
-                    本次投入撰寫人：<strong id="deposit-writer-name">熊熊</strong>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="setDepositAmount(500)" class="btn-soft py-1.5 text-xs">+$500</button>
-                    <button type="button" onclick="setDepositAmount(1000)" class="btn-soft py-1.5 text-xs">+$1,000</button>
-                    <button type="button" onclick="setDepositAmount(2000)" class="btn-soft py-1.5 text-xs">+$2,000</button>
-                </div>
-                <div>
-                    <label class="block text-xs text-mocha mb-1">投入金額 (TWD)</label>
-                    <input type="number" id="deposit-amount" required min="1" step="1" placeholder="輸入金額..." class="hiyori-input w-full">
-                </div>
-                <div>
-                    <label class="block text-xs text-mocha mb-1">備註（選填）</label>
-                    <input type="text" id="deposit-note" maxlength="40" placeholder="例如：省下飲料錢、發薪日存一筆" class="hiyori-input w-full">
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeModal('deposit-modal')" class="btn-soft px-4 py-2 text-xs">取消</button>
-                    <button type="submit" class="btn-sage px-5 py-2 text-xs font-medium">確認存入</button>
-                </div>
-            </form>
+        <div class="grid-2">
+          <div class="field"><label>相識日期</label><input type="date" id="annivMet" /></div>
+          <div class="field"><label>交往紀念日</label><input type="date" id="annivLove" /></div>
+          <div class="field"><label>伴侶 A 生日</label><input type="date" id="annivBirthA" /></div>
+          <div class="field"><label>伴侶 B 生日</label><input type="date" id="annivBirthB" /></div>
         </div>
-    </div>
+        <button class="btn" id="saveAnnivBtn" onclick="saveAnniversaries()">儲存紀念日與姓名至雲端試算表</button>
+      </div>
+    </section>
 
-    <!-- 4. 通用確認視窗 Modal -->
-    <div id="confirm-modal" class="fixed inset-0 bg-coffeeDark/35 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="hiyori-card w-full max-w-xs p-6 text-center fade-in">
-            <h3 id="confirm-title" class="font-serif text-base font-medium text-coffeeDark mb-2">確認操作</h3>
-            <p id="confirm-desc" class="text-xs text-mocha leading-relaxed mb-5"></p>
-            <div class="flex justify-center gap-2.5">
-                <button onclick="closeModal('confirm-modal')" class="btn-soft px-4 py-2 text-xs">先不用</button>
-                <button id="confirm-yes-btn" class="btn-coffee px-5 py-2 text-xs">確認</button>
-            </div>
+    <!-- 2. 時光日記（雲端試算表 + Drive 照片） -->
+    <section class="panel" id="panel-diary">
+      <div class="card">
+        <h2>寫下今天的時光日記</h2>
+        <div class="grid-2">
+          <div class="field"><label>日期</label><input type="date" id="diaryDate" /></div>
+          <div class="field"><label>時間</label><input type="time" id="diaryTime" /></div>
         </div>
+        <div class="grid-2">
+          <div class="field"><label>地點</label><input type="text" id="diaryLocation" placeholder="例如：高雄西子灣、家裡客廳" /></div>
+          <div class="field">
+            <label>隱私設定</label>
+            <select id="diaryPrivacy">
+              <option value="false">🌿 共同分享日記（兩人都看得到）</option>
+              <option value="true">🔒 個人隱藏日記（僅自己鎖定身分時可見）</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>日記內容</label><textarea id="diaryContent" placeholder="記錄今天發生的小確幸、想對對方說的話..."></textarea></div>
+        <div class="field">
+          <label>上傳照片（自動壓縮並存入 Google 雲端硬碟）</label>
+          <input type="file" id="diaryPhoto" accept="image/*" onchange="handlePhotoPreview(event)" />
+          <img id="photoPreview" class="preview-img" alt="預覽圖片" />
+        </div>
+        <button class="btn" id="submitDiaryBtn" onclick="submitDiary()">發布並同步至雲端</button>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>我們的日記本</span>
+          <div class="filter-tabs">
+            <button class="tab-btn active" id="tabShared" onclick="setDiaryFilter('shared')">共同日記</button>
+            <button class="tab-btn" id="tabPrivate" onclick="setDiaryFilter('private')">我的隱藏日記</button>
+          </div>
+        </h2>
+        <div class="list" id="diaryList"><div class="empty">讀取中...</div></div>
+      </div>
+    </section>
+
+    <!-- 3. 約會 AA 記帳（雲端同步 + 防誤刪） -->
+    <section class="panel" id="panel-aa">
+      <div class="card">
+        <h2>約會 AA 記帳</h2>
+        <div class="settle-box">
+          <div id="settleText" style="font-size:0.95rem;font-weight:500;">目前帳務已結清 ✨</div>
+          <button class="btn btn-soft btn-sm" onclick="settleAllAA()">一鍵結清</button>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>項目名稱</label><input type="text" id="aaTitle" placeholder="例如：晚餐拉麵、電影票" /></div>
+          <div class="field"><label>金額 (NT$)</label><input type="number" id="aaAmount" min="1" placeholder="500" /></div>
+          <div class="field"><label>日期</label><input type="date" id="aaDate" /></div>
+          <div class="field">
+            <label>分帳方式</label>
+            <select id="aaSplit">
+              <option value="aa">AA 一人一半</option>
+              <option value="treat">我幫對方全出（對方欠我全額）</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="addAA()">新增記帳（以目前撰寫人先付並同步雲端）</button>
+        <div class="list" id="aaList"></div>
+      </div>
+    </section>
+
+    <!-- 4. 願望清單（雲端同步 + 防誤刪） -->
+    <section class="panel" id="panel-wish">
+      <div class="card">
+        <h2>新增共同願望目標</h2>
+        <div class="grid-2">
+          <div class="field"><label>願望名稱</label><input type="text" id="wishTitle" placeholder="例如：京都賞楓旅行" /></div>
+          <div class="field"><label>目標金額 (NT$)</label><input type="number" id="wishTarget" min="1" placeholder="30000" /></div>
+        </div>
+        <button class="btn" onclick="addWish()">新增願望並同步雲端</button>
+      </div>
+      <div class="list" id="wishList"></div>
+    </section>
+  </div>
+
+  <!-- 切換身分 PIN 驗證彈窗 -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 id="pinModalTitle">輸入 4 碼 PIN 碼</h3>
+      <p id="pinModalDesc">此身分已啟用 PIN 鎖保護，請輸入密碼以解鎖切換。</p>
+      <input type="password" id="pinVerifyInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closePinModal()">取消</button>
+        <button class="btn" onclick="confirmPinSwitch()">解鎖切換</button>
+      </div>
     </div>
+  </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbx407x1U2W1bzIh6yzVjbMMiruWX9Ma0Lbj7X_v6y5h-lmorFnRKfvCsUhuOLX8U72M0g/exec';
 
-        /* ============================================================
-           全域狀態與預設資料
-           ============================================================ */
-        const LOCAL_USER_KEY = 'our_hiyori_locked_user_v2';
-        const todayISO = () => new Date().toISOString().split('T')[0];
-        const nowDateTimeStr = () => {
-            const d = new Date();
-            const pad = (n) => String(n).padStart(2, '0');
-            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const STORAGE_KEY = 'our_hiyori_local_v4';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      author: 'A',
+      profiles: {
+        A: { name: '伴侶 A', emoji: '🐻', avatar: '', pin: '' },
+        B: { name: '伴侶 B', emoji: '🐰', avatar: '', pin: '' }
+      },
+      aaRecords: [],
+      wishes: []
+    };
+
+    let diaries = [];
+    let diaryFilter = 'shared';
+    let pendingPhotoBase64 = '';
+    let pendingSwitchTarget = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const now = new Date();
+      const todayStr = now.toISOString().split('T')[0];
+      document.getElementById('diaryDate').value = todayStr;
+      document.getElementById('diaryTime').value = now.toTimeString().slice(0, 5);
+      document.getElementById('aaDate').value = todayStr;
+
+      document.getElementById('nameInputA').value = state.profiles.A.name;
+      document.getElementById('nameInputB').value = state.profiles.B.name;
+      document.getElementById('pinInputA').value = state.profiles.A.pin || '';
+      document.getElementById('pinInputB').value = state.profiles.B.pin || '';
+
+      renderProfiles();
+      applyAuthorUI(state.author);
+      renderAA();
+      renderWishes();
+      loadFromCloud();
+
+      document.getElementById('pinVerifyInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') confirmPinSwitch();
+      });
+    });
+
+    function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function setSyncStatus(mode, text) {
+      document.getElementById('syncDot').className = 'dot' + (mode ? ' ' + mode : '');
+      document.getElementById('syncText').textContent = text;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    }
+
+    function getAvatarInner(who) {
+      const p = state.profiles[who];
+      return p.avatar ? `<img src="${p.avatar}" alt="${escapeHtml(p.name)}" />` : p.emoji;
+    }
+
+    function renderProfiles() {
+      ['A', 'B'].forEach(who => {
+        const p = state.profiles[who];
+        document.getElementById('pillAvatar' + who).innerHTML = getAvatarInner(who);
+        document.getElementById('pillName' + who).textContent = p.name;
+        document.getElementById('pillLock' + who).style.display = p.pin ? 'inline' : 'none';
+        document.getElementById('profileAvatar' + who).innerHTML = getAvatarInner(who);
+      });
+    }
+
+    // PIN 鎖設定
+    function savePin(who) {
+      const raw = document.getElementById('pinInput' + who).value.trim();
+      if (raw && !/^\d{4}$/.test(raw)) {
+        alert('PIN 碼請輸入 4 位數字，或留空代表不設鎖。');
+        document.getElementById('pinInput' + who).value = state.profiles[who].pin || '';
+        return;
+      }
+      state.profiles[who].pin = raw;
+      saveLocal();
+      renderProfiles();
+    }
+
+    // 請求切換撰寫人（有設定 PIN 時需驗證）
+    function requestSwitchAuthor(who) {
+      if (who === state.author) return;
+      const targetPin = state.profiles[who].pin;
+      if (targetPin) {
+        pendingSwitchTarget = who;
+        document.getElementById('pinModalTitle').textContent = `解鎖「${state.profiles[who].name}」`;
+        document.getElementById('pinModalDesc').textContent = '請輸入 4 碼 PIN 碼以切換撰寫人身分：';
+        const input = document.getElementById('pinVerifyInput');
+        input.value = '';
+        document.getElementById('pinModal').classList.add('open');
+        setTimeout(() => input.focus(), 50);
+      } else {
+        applyAuthorUI(who);
+      }
+    }
+
+    function closePinModal() {
+      pendingSwitchTarget = null;
+      document.getElementById('pinModal').classList.remove('open');
+    }
+
+    function confirmPinSwitch() {
+      if (!pendingSwitchTarget) return;
+      const entered = document.getElementById('pinVerifyInput').value.trim();
+      if (entered === state.profiles[pendingSwitchTarget].pin) {
+        const who = pendingSwitchTarget;
+        closePinModal();
+        applyAuthorUI(who);
+      } else {
+        alert('PIN 碼錯誤，請再試一次。');
+        document.getElementById('pinVerifyInput').value = '';
+      }
+    }
+
+    function applyAuthorUI(who) {
+      state.author = who;
+      saveLocal();
+      document.getElementById('btnAuthorA').classList.toggle('active', who === 'A');
+      document.getElementById('btnAuthorB').classList.toggle('active', who === 'B');
+      renderDiaries();
+      renderAA();
+      renderWishes();
+    }
+
+    // 修改姓名時同步至 Google 試算表「紀念日」分頁
+    async function saveProfile() {
+      state.profiles.A.name = document.getElementById('nameInputA').value.trim() || '伴侶 A';
+      state.profiles.B.name = document.getElementById('nameInputB').value.trim() || '伴侶 B';
+      saveLocal();
+      renderProfiles();
+      renderDiaries();
+      renderAA();
+      renderWishes();
+      await postCloud({ action: 'saveAnniversary', key: 'nameA', value: state.profiles.A.name });
+      await postCloud({ action: 'saveAnniversary', key: 'nameB', value: state.profiles.B.name });
+    }
+
+    function handleAvatarUpload(event, who) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 240;
+          canvas.width = size; canvas.height = size;
+          const minSide = Math.min(img.width, img.height);
+          canvas.getContext('2d').drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
+          state.profiles[who].avatar = canvas.toDataURL('image/jpeg', 0.82);
+          saveLocal(); renderProfiles(); renderDiaries(); renderAA(); renderWishes();
         };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
-        const DEFAULT_DATA = {
-            profile: {
-                metDate: '2024-03-14',
-                loveDate: '2024-05-20',
-                p1Emoji: '🐻',
-                p1Name: '熊熊',
-                p1Avatar: '',
-                p1Bday: '1997-08-19',
-                p1Pin: '',
-                p2Emoji: '🐰',
-                p2Name: '兔兔',
-                p2Avatar: '',
-                p2Bday: '1998-11-02',
-                p2Pin: ''
-            },
-            expenses: [
-                { id: 1, date: '2026-12-18', title: '巷口手沖咖啡與司康', amount: 460, payer: 'p1', author: 'p1', split: 'half' },
-                { id: 2, date: '2026-12-19', title: '美術館插畫特展門票', amount: 640, payer: 'p2', author: 'p2', split: 'half' }
-            ],
-            diaries: [
-                {
-                    id: 101,
-                    date: '2026-12-19',
-                    time: '15:30',
-                    location: '台南・國華街轉角',
-                    author: 'p2',
-                    privacy: 'public',
-                    title: '午後的陽光與手沖拿鐵',
-                    content: '冬天的午後特別溫柔，兩個人並肩坐在木頭窗邊喝熱拿鐵，看著街上慢慢走過的行人，覺得這就是最棒的好日子。',
-                    mediaType: null,
-                    mediaUrl: null
-                }
-            ],
-            wishes: [
-                {
-                    id: 201,
-                    name: '一起去台南兩天一夜小旅行',
-                    category: '旅行',
-                    target: 12000,
-                    deposits: [
-                        { id: 301, who: 'p1', amount: 5000, date: '2026-12-01 20:15', note: '第一筆旅遊基金' },
-                        { id: 302, who: 'p2', amount: 3400, date: '2026-12-10 21:40', note: '省下來的手搖飲錢' }
-                    ]
-                },
-                {
-                    id: 202,
-                    name: '秋天去京都散步看楓葉',
-                    category: '旅行',
-                    target: 60000,
-                    deposits: [
-                        { id: 303, who: 'p1', amount: 10000, date: '2026-11-25 19:00', note: '發薪日存一筆' },
-                        { id: 304, who: 'p2', amount: 8000, date: '2026-12-05 22:10', note: '一起加油衝刺' }
-                    ]
-                }
-            ]
+    function removeAvatar(who) {
+      state.profiles[who].avatar = '';
+      saveLocal(); renderProfiles(); renderDiaries(); renderAA(); renderWishes();
+    }
+
+    function handlePhotoPreview(event) {
+      const file = event.target.files[0];
+      if (!file) { pendingPhotoBase64 = ''; return; }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 1000 / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
+          const preview = document.getElementById('photoPreview');
+          preview.src = pendingPhotoBase64; preview.style.display = 'block';
         };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
-        let appData = structuredClone(DEFAULT_DATA);
-        let currentUser = localStorage.getItem(LOCAL_USER_KEY) || null; // 'p1' or 'p2'
-        let pendingIdentity = null;
-        let diaryFilter = 'public'; // 'public' | 'private'
-        let expandedWishes = new Set([201]); // 預設展開第一個願望明細
-        let pendingMedia = { type: null, dataUrl: null };
-        const sessionVideoMap = {};
+    async function loadFromCloud() {
+      setSyncStatus('loading', '正在同步 Google 試算表...');
+      try {
+        const res = await fetch(GAS_URL);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          diaries = (data.diaries || []).reverse();
+          const a = data.anniversaries || {};
+          if (a.met) document.getElementById('annivMet').value = formatDateInput(a.met);
+          if (a.love) document.getElementById('annivLove').value = formatDateInput(a.love);
+          if (a.birthA) document.getElementById('annivBirthA').value = formatDateInput(a.birthA);
+          if (a.birthB) document.getElementById('annivBirthB').value = formatDateInput(a.birthB);
 
-        /* ============================================================
-           Firebase 初始化與雲端即時同步
-           ============================================================ */
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'our-hiyori-app';
-        let db = null;
-        let auth = null;
-        let isCloudReady = false;
-        let docRef = null;
+          // 讀取伴侶姓名（nameA、nameB）
+          if (a.nameA) {
+            state.profiles.A.name = String(a.nameA);
+            document.getElementById('nameInputA').value = state.profiles.A.name;
+          }
+          if (a.nameB) {
+            state.profiles.B.name = String(a.nameB);
+            document.getElementById('nameInputB').value = state.profiles.B.name;
+          }
 
-        function setSyncStatus(mode, text) {
-            const dot = document.getElementById('sync-dot');
-            const label = document.getElementById('sync-text');
-            label.textContent = text;
-            dot.className = 'w-2 h-2 rounded-full';
-            if (mode === 'live') dot.classList.add('bg-sage', 'sync-dot-live');
-            else if (mode === 'saving') dot.classList.add('bg-amber-400', 'animate-pulse');
-            else dot.classList.add('bg-rose-400');
+          if (Array.isArray(data.aaRecords)) {
+            state.aaRecords = data.aaRecords.map(r => ({
+              id: String(r.id), title: r.title, amount: Number(r.amount),
+              date: formatDateInput(r.date), split: r.split, payer: r.payer
+            })).reverse();
+          }
+          if (Array.isArray(data.wishes)) {
+            state.wishes = data.wishes.reverse();
+          }
+          saveLocal(); renderProfiles(); updateStats(); renderDiaries(); renderAA(); renderWishes();
+          setSyncStatus('', '已與雲端試算表同步');
+        } else {
+          setSyncStatus('error', '讀取失敗，請確認試算表分頁名稱');
         }
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('error', '連線失敗，請確認 GAS 網頁應用程式部署為「所有人」');
+      }
+    }
 
-        async function initCloud() {
-            try {
-                if (typeof __firebase_config === 'undefined') {
-                    setSyncStatus('live', '已在本機自動保存');
-                    renderAll();
-                    if (!currentUser) openIdentityModal(true);
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                if (!auth.currentUser) {
-                    setSyncStatus('error', '未登入雲端');
-                    return;
-                }
-
-                docRef = doc(db, 'artifacts', appId, 'public', 'data', 'hiyori_shared', 'main_state');
-
-                // 先檢查是否已有資料
-                const snap = await getDoc(docRef);
-                if (!snap.exists()) {
-                    await setDoc(docRef, {
-                        payload: JSON.stringify(appData),
-                        updatedAt: Date.now()
-                    });
-                }
-
-                // 監聽雲端即時變化
-                onSnapshot(docRef, (snapshot) => {
-                    if (snapshot.exists()) {
-                        const raw = snapshot.data()?.payload;
-                        if (raw) {
-                            try {
-                                const parsed = JSON.parse(raw);
-                                appData = {
-                                    ...DEFAULT_DATA,
-                                    ...parsed,
-                                    profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) }
-                                };
-                                renderAll();
-                            } catch (e) {
-                                console.error('解析雲端資料失敗:', e);
-                            }
-                        }
-                    }
-                    isCloudReady = true;
-                    setSyncStatus('live', '已雲端同步');
-                }, (err) => {
-                    console.error('同步錯誤:', err);
-                    setSyncStatus('error', '雲端連線異常');
-                });
-
-                if (!currentUser) openIdentityModal(true);
-            } catch (err) {
-                console.error('Firebase 初始化失敗:', err);
-                setSyncStatus('error', '離線模式');
-                renderAll();
-                if (!currentUser) openIdentityModal(true);
-            }
-        }
-
-        async function persistData(successMsg = null) {
-            // 先更新畫面
-            renderAll();
-            if (docRef && auth?.currentUser) {
-                try {
-                    setSyncStatus('saving', '同步儲存中...');
-                    await setDoc(docRef, {
-                        payload: JSON.stringify(appData),
-                        updatedAt: Date.now()
-                    });
-                    setSyncStatus('live', '已雲端同步');
-                } catch (err) {
-                    console.error('寫入雲端失敗:', err);
-                    setSyncStatus('error', '同步失敗，請稍後重試');
-                    showToast('雲端同步失敗，請確認網路連線');
-                    return;
-                }
-            }
-            if (successMsg) showToast(successMsg);
-        }
-
-        /* ============================================================
-           身分鎖定與 PIN 驗證 + 頭像工具
-           ============================================================ */
-        function getUserLabel(key) {
-            const p = appData.profile;
-            return key === 'p1' ? `${p.p1Emoji || '🐻'} ${p.p1Name}` : `${p.p2Emoji || '🐰'} ${p.p2Name}`;
-        }
-
-        function getUserNameOnly(key) {
-            return key === 'p1' ? appData.profile.p1Name : appData.profile.p2Name;
-        }
-
-        function getAvatarData(key) {
-            return key === 'p1' ? (appData.profile.p1Avatar || '') : (appData.profile.p2Avatar || '');
-        }
-
-        function getEmoji(key) {
-            return key === 'p1' ? (appData.profile.p1Emoji || '🐻') : (appData.profile.p2Emoji || '🐰');
-        }
-
-        function renderAvatarHtml(key, sizeClass = 'w-5 h-5 text-[11px]') {
-            const src = getAvatarData(key);
-            if (src) {
-                return `<img src="${src}" alt="${escapeHtml(getUserNameOnly(key))}" class="${sizeClass} rounded-full object-cover border border-milktea shrink-0">`;
-            }
-            return `<span class="${sizeClass} rounded-full bg-linen border border-milktea inline-flex items-center justify-center shrink-0">${escapeHtml(getEmoji(key))}</span>`;
-        }
-
-        function renderAvatarBoxContent(el, key) {
-            if (!el) return;
-            const src = getAvatarData(key);
-            if (src) {
-                el.innerHTML = `<img src="${src}" alt="${escapeHtml(getUserNameOnly(key))}" class="w-full h-full object-cover">`;
-            } else {
-                el.textContent = getEmoji(key);
-            }
-        }
-
-        window.handleAvatarUpload = function(e, role) {
-            const file = e.target.files?.[0];
-            if (!file || !file.type.startsWith('image/')) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    // 正方形置中裁切並壓縮至 240x240px JPEG
-                    const size = 240;
-                    const canvas = document.createElement('canvas');
-                    canvas.width = size;
-                    canvas.height = size;
-                    const ctx = canvas.getContext('2d');
-                    const minSide = Math.min(img.width, img.height);
-                    const sx = (img.width - minSide) / 2;
-                    const sy = (img.height - minSide) / 2;
-                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-                    const compressed = canvas.toDataURL('image/jpeg', 0.8);
-
-                    if (role === 'p1') appData.profile.p1Avatar = compressed;
-                    else appData.profile.p2Avatar = compressed;
-
-                    persistData(`已更新並同步 ${getUserNameOnly(role)} 的頭像照片 ✨`);
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-            e.target.value = '';
-        };
-
-        window.removeAvatar = function(role) {
-            if (role === 'p1') appData.profile.p1Avatar = '';
-            else appData.profile.p2Avatar = '';
-            persistData(`已移除 ${getUserNameOnly(role)} 的照片，恢復預設圖示`);
-        };
-
-        function updateIdentityUI() {
-            const pill = document.getElementById('current-user-pill');
-            const headerAvatar = document.getElementById('header-avatar-slot');
-            const diaryBadge = document.getElementById('diary-writer-badge');
-            const payerSelect = document.getElementById('ledger-payer');
-
-            if (currentUser === 'p1' || currentUser === 'p2') {
-                const nameOnly = getUserNameOnly(currentUser);
-                pill.textContent = `目前身分：${nameOnly}`;
-                renderAvatarBoxContent(headerAvatar, currentUser);
-                headerAvatar.classList.remove('hidden');
-                diaryBadge.innerHTML = `${renderAvatarHtml(currentUser, 'w-4 h-4 text-[10px]')} <span>撰寫人：${escapeHtml(nameOnly)}</span>`;
-                diaryBadge.className = 'inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-sageLight text-sageDark font-medium';
-                if (payerSelect) payerSelect.value = currentUser;
-            } else {
-                pill.textContent = '尚未鎖定身分';
-                headerAvatar.classList.add('hidden');
-            }
-
-            // 更新身分 Modal 內容
-            renderAvatarBoxContent(document.getElementById('id-p1-avatar'), 'p1');
-            document.getElementById('id-p1-name').textContent = appData.profile.p1Name;
-            document.getElementById('id-p1-lock-hint').textContent = appData.profile.p1Pin ? '🔒 已設 PIN 鎖' : '點擊鎖定身分';
-
-            renderAvatarBoxContent(document.getElementById('id-p2-avatar'), 'p2');
-            document.getElementById('id-p2-name').textContent = appData.profile.p2Name;
-            document.getElementById('id-p2-lock-hint').textContent = appData.profile.p2Pin ? '🔒 已設 PIN 鎖' : '點擊鎖定身分';
-        }
-
-        window.openIdentityModal = function(isInitial = false) {
-            updateIdentityUI();
-            document.getElementById('pin-verify-box').classList.add('hidden');
-            document.getElementById('pin-error-msg').classList.add('hidden');
-            document.getElementById('pin-verify-input').value = '';
-            document.getElementById('identity-close-btn').classList.toggle('hidden', isInitial && !currentUser);
-            openModal('identity-modal');
-        };
-
-        window.selectIdentity = function(role) {
-            const pin = role === 'p1' ? appData.profile.p1Pin : appData.profile.p2Pin;
-            if (pin && pin.length === 4) {
-                pendingIdentity = role;
-                document.getElementById('pin-verify-label').textContent = `請輸入「${getUserLabel(role)}」的 4 碼 PIN 鎖`;
-                document.getElementById('pin-verify-box').classList.remove('hidden');
-                document.getElementById('pin-error-msg').classList.add('hidden');
-                document.getElementById('pin-verify-input').value = '';
-                document.getElementById('pin-verify-input').focus();
-                return;
-            }
-            lockIdentity(role);
-        };
-
-        window.confirmPinUnlock = function() {
-            const input = document.getElementById('pin-verify-input').value.trim();
-            const expected = pendingIdentity === 'p1' ? appData.profile.p1Pin : appData.profile.p2Pin;
-            if (input === expected) {
-                lockIdentity(pendingIdentity);
-            } else {
-                document.getElementById('pin-error-msg').classList.remove('hidden');
-            }
-        };
-
-        function lockIdentity(role) {
-            currentUser = role;
-            localStorage.setItem(LOCAL_USER_KEY, role);
-            closeModal('identity-modal');
-            renderAll();
-            showToast(`已鎖定身分為「${getUserLabel(role)}」✨`);
-        }
-
-        /* ============================================================
-           通用 UI 工具
-           ============================================================ */
-        function showToast(msg) {
-            const c = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            el.className = 'hiyori-card px-4 py-2 text-xs text-coffeeDark bg-warmwhite border-sage/60 shadow-sm fade-in text-center';
-            el.textContent = msg;
-            c.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => el.remove(), 320);
-            }, 2400);
-        }
-
-        window.switchTab = function(tab) {
-            ['beginning', 'ledger', 'diary', 'wishlist'].forEach(t => {
-                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
-                document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
-            });
-        };
-
-        function openModal(id) {
-            const el = document.getElementById(id);
-            el.classList.remove('hidden');
-            el.classList.add('flex');
-        }
-
-        window.closeModal = function(id) {
-            const el = document.getElementById(id);
-            el.classList.add('hidden');
-            el.classList.remove('flex');
-        };
-
-        let confirmAction = null;
-        function openConfirm(title, desc, onConfirm) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-desc').textContent = desc;
-            confirmAction = onConfirm;
-            openModal('confirm-modal');
-        }
-        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
-            closeModal('confirm-modal');
-            if (typeof confirmAction === 'function') confirmAction();
-            confirmAction = null;
+    async function postCloud(payload) {
+      setSyncStatus('loading', '正在同步至雲端...');
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
+        const result = await res.json();
+        setSyncStatus(result.status === 'ok' ? '' : 'error', result.status === 'ok' ? '已與雲端試算表同步' : '雲端寫入失敗');
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('error', '雲端連線失敗');
+      }
+    }
 
-        function escapeHtml(text) {
-            const d = document.createElement('div');
-            d.textContent = text || '';
-            return d.innerHTML;
+    function formatDateInput(val) {
+      if (!val) return '';
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val).slice(0, 10);
+      return d.toISOString().split('T')[0];
+    }
+
+    function updateStats() {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const metVal = document.getElementById('annivMet').value;
+      const loveVal = document.getElementById('annivLove').value;
+      if (loveVal) {
+        const loveDate = new Date(loveVal);
+        const diff = Math.floor((today - loveDate) / 86400000) + 1;
+        document.getElementById('daysTogether').textContent = diff > 0 ? diff : '-';
+        const next = new Date(today.getFullYear(), loveDate.getMonth(), loveDate.getDate());
+        if (next < today) next.setFullYear(today.getFullYear() + 1);
+        document.getElementById('nextAnniv').textContent = Math.ceil((next - today) / 86400000) + ' 天';
+      }
+      if (metVal) {
+        const diff = Math.floor((today - new Date(metVal)) / 86400000) + 1;
+        document.getElementById('daysMet').textContent = diff > 0 ? diff : '-';
+      }
+    }
+
+    async function saveAnniversaries() {
+      const btn = document.getElementById('saveAnnivBtn'); btn.disabled = true;
+      setSyncStatus('loading', '正在儲存紀念日與姓名...');
+      state.profiles.A.name = document.getElementById('nameInputA').value.trim() || '伴侶 A';
+      state.profiles.B.name = document.getElementById('nameInputB').value.trim() || '伴侶 B';
+      saveLocal();
+      renderProfiles(); renderDiaries(); renderAA(); renderWishes();
+
+      const pairs = [
+        { key: 'met', value: document.getElementById('annivMet').value },
+        { key: 'love', value: document.getElementById('annivLove').value },
+        { key: 'birthA', value: document.getElementById('annivBirthA').value },
+        { key: 'birthB', value: document.getElementById('annivBirthB').value },
+        { key: 'nameA', value: state.profiles.A.name },
+        { key: 'nameB', value: state.profiles.B.name }
+      ];
+      try {
+        for (const p of pairs) {
+          await fetch(GAS_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'saveAnniversary', key: p.key, value: p.value })
+          });
         }
+        updateStats(); setSyncStatus('', '紀念日與姓名已儲存至雲端');
+      } catch (err) {
+        console.error(err); setSyncStatus('error', '儲存失敗');
+      } finally { btn.disabled = false; }
+    }
 
-        /* ============================================================
-           1. 我們的起點
-           ============================================================ */
-        function daysBetween(dateStr) {
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-            const target = new Date(dateStr + 'T00:00:00');
-            if (isNaN(target)) return 0;
-            return Math.floor((now - target) / (1000 * 60 * 60 * 24));
-        }
-
-        function getNextAnnualDays(dateStr) {
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-            const d = new Date(dateStr + 'T00:00:00');
-            if (isNaN(d)) return 0;
-            let next = new Date(now.getFullYear(), d.getMonth(), d.getDate());
-            if (next < now) next.setFullYear(now.getFullYear() + 1);
-            return Math.ceil((next - now) / (1000 * 60 * 60 * 24));
-        }
-
-        function formatMonthDay(dateStr) {
-            const d = new Date(dateStr + 'T00:00:00');
-            if (isNaN(d)) return '-- 月 -- 日';
-            return `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
-        }
-
-        function renderBeginning() {
-            const p = appData.profile;
-            document.querySelectorAll('.p1-name-text').forEach(el => el.textContent = p.p1Name);
-            document.querySelectorAll('.p2-name-text').forEach(el => el.textContent = p.p2Name);
-            document.querySelectorAll('.p1-name-option').forEach(el => el.textContent = `${p.p1Emoji || '🐻'} ${p.p1Name}`);
-            document.querySelectorAll('.p2-name-option').forEach(el => el.textContent = `${p.p2Emoji || '🐰'} ${p.p2Name}`);
-
-            const loveDays = Math.max(1, daysBetween(p.loveDate) + 1);
-            const metDays = Math.max(1, daysBetween(p.metDate) + 1);
-            const anniLeft = getNextAnnualDays(p.loveDate);
-            const p1Left = getNextAnnualDays(p.p1Bday);
-            const p2Left = getNextAnnualDays(p.p2Bday);
-
-            document.getElementById('days-together').textContent = loveDays.toLocaleString();
-            document.getElementById('days-met').textContent = metDays.toLocaleString();
-            document.getElementById('met-date-display').textContent = p.metDate.replace(/-/g, '.');
-            document.getElementById('anniversary-countdown').textContent = anniLeft === 0
-                ? '今天是我們的交往週年紀念日 🤍'
-                : `距離下一次週年紀念日還有 ${anniLeft} 天（${formatMonthDay(p.loveDate)}）`;
-
-            document.getElementById('p1-bday-left').textContent = p1Left === 0 ? '今天!' : p1Left;
-            document.getElementById('p1-bday-display').textContent = formatMonthDay(p.p1Bday);
-            document.getElementById('p2-bday-left').textContent = p2Left === 0 ? '今天!' : p2Left;
-            document.getElementById('p2-bday-display').textContent = formatMonthDay(p.p2Bday);
-
-            // 更新生日卡與設定區頭像預覽
-            renderAvatarBoxContent(document.getElementById('bday-p1-avatar'), 'p1');
-            renderAvatarBoxContent(document.getElementById('bday-p2-avatar'), 'p2');
-            renderAvatarBoxContent(document.getElementById('preview-p1-avatar'), 'p1');
-            renderAvatarBoxContent(document.getElementById('preview-p2-avatar'), 'p2');
-            document.getElementById('remove-p1-avatar-btn').classList.toggle('hidden', !p.p1Avatar);
-            document.getElementById('remove-p2-avatar-btn').classList.toggle('hidden', !p.p2Avatar);
-
-            document.getElementById('input-met-date').value = p.metDate;
-            document.getElementById('input-love-date').value = p.loveDate;
-            document.getElementById('input-p1-emoji').value = p.p1Emoji || '🐻';
-            document.getElementById('input-p1-name').value = p.p1Name;
-            document.getElementById('input-p1-bday').value = p.p1Bday;
-            document.getElementById('input-p1-pin').value = p.p1Pin || '';
-            document.getElementById('input-p2-emoji').value = p.p2Emoji || '🐰';
-            document.getElementById('input-p2-name').value = p.p2Name;
-            document.getElementById('input-p2-bday').value = p.p2Bday;
-            document.getElementById('input-p2-pin').value = p.p2Pin || '';
-        }
-
-        window.saveProfile = function(e) {
-            e.preventDefault();
-            appData.profile = {
-                ...appData.profile,
-                metDate: document.getElementById('input-met-date').value,
-                loveDate: document.getElementById('input-love-date').value,
-                p1Emoji: document.getElementById('input-p1-emoji').value.trim() || '🐻',
-                p1Name: document.getElementById('input-p1-name').value.trim() || '熊熊',
-                p1Bday: document.getElementById('input-p1-bday').value,
-                p1Pin: document.getElementById('input-p1-pin').value.trim(),
-                p2Emoji: document.getElementById('input-p2-emoji').value.trim() || '🐰',
-                p2Name: document.getElementById('input-p2-name').value.trim() || '兔兔',
-                p2Bday: document.getElementById('input-p2-bday').value,
-                p2Pin: document.getElementById('input-p2-pin').value.trim()
-            };
-            persistData('已更新並同步我們的起點 ✨');
-        };
-
-        /* ============================================================
-           2. 約會 AA 記帳
-           ============================================================ */
-        function calcBalance() {
-            let diff = 0;
-            appData.expenses.forEach(item => {
-                if (item.split === 'half') {
-                    const half = item.amount / 2;
-                    diff += item.payer === 'p1' ? half : -half;
-                }
-            });
-            return Math.round(diff);
-        }
-
-        function renderLedger() {
-            const p1 = getUserLabel('p1');
-            const p2 = getUserLabel('p2');
-            const balance = calcBalance();
-            const statusEl = document.getElementById('ledger-status-text');
-            const settleBtn = document.getElementById('ledger-settle-btn');
-
-            if (balance === 0) {
-                statusEl.textContent = '目前互不相欠，兩清 ✨';
-                settleBtn.classList.add('hidden');
-            } else if (balance > 0) {
-                statusEl.innerHTML = `<span class="text-coffeeDark">${escapeHtml(p2)}</span> 需給 <span class="text-sageDark">${escapeHtml(p1)}</span> <span class="font-eng text-2xl ml-1">$${balance.toLocaleString()}</span>`;
-                settleBtn.classList.remove('hidden');
-            } else {
-                statusEl.innerHTML = `<span class="text-coffeeDark">${escapeHtml(p1)}</span> 需給 <span class="text-sageDark">${escapeHtml(p2)}</span> <span class="font-eng text-2xl ml-1">$${Math.abs(balance).toLocaleString()}</span>`;
-                settleBtn.classList.remove('hidden');
-            }
-
-            document.getElementById('ledger-count').textContent = `${appData.expenses.length} 筆紀錄`;
-            const listEl = document.getElementById('ledger-list');
-
-            if (appData.expenses.length === 0) {
-                listEl.innerHTML = `<p class="text-center text-xs text-mocha py-8">目前還沒有約會支出紀錄，記下第一筆吧。</p>`;
-                return;
-            }
-
-            listEl.innerHTML = appData.expenses.map(item => {
-                const payerName = getUserNameOnly(item.payer);
-                const author = item.author || item.payer;
-                const canDelete = !currentUser || author === currentUser;
-                const splitLabel = item.split === 'half'
-                    ? `AA 一人一半 · $${Math.round(item.amount / 2).toLocaleString()}`
-                    : `${payerName} 請客`;
-
-                return `
-                    <div class="py-3.5 flex items-center justify-between gap-3">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex flex-wrap items-center gap-2 text-[11px] text-mocha mb-0.5">
-                                <span>${escapeHtml(item.date)}</span>
-                                <span class="inline-flex items-center gap-1 pl-1 pr-2 py-0.5 rounded-full bg-linen text-coffeeDark">
-                                    ${renderAvatarHtml(item.payer, 'w-4 h-4 text-[10px]')}
-                                    <span>${escapeHtml(payerName)} 先付</span>
-                                </span>
-                            </div>
-                            <p class="text-sm font-medium text-coffeeDark truncate">${escapeHtml(item.title)}</p>
-                            <p class="text-[11px] text-mocha mt-0.5">${escapeHtml(splitLabel)}</p>
-                        </div>
-                        <div class="flex items-center gap-3 shrink-0">
-                            <span class="font-eng text-lg font-medium text-coffeeDark">$${item.amount.toLocaleString()}</span>
-                            ${canDelete
-                                ? `<button onclick="deleteExpense(${item.id})" class="text-xs text-mocha/60 hover:text-coffeeDark px-1.5" title="刪除">✕</button>`
-                                : `<span class="text-[10px] text-mocha/60" title="僅原作者可直接刪除">🔒</span>`
-                            }
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.addExpense = function(e) {
-            e.preventDefault();
-            if (!currentUser) { openIdentityModal(false); return; }
-            const date = document.getElementById('ledger-date').value || todayISO();
-            const title = document.getElementById('ledger-title').value.trim();
-            const amount = parseInt(document.getElementById('ledger-amount').value, 10);
-            const payer = document.getElementById('ledger-payer').value;
-            const split = document.getElementById('ledger-split').value;
-            if (!title || isNaN(amount) || amount <= 0) return;
-
-            appData.expenses.unshift({
-                id: Date.now(),
-                date, title, amount, payer, split,
-                author: currentUser
-            });
-            document.getElementById('ledger-title').value = '';
-            document.getElementById('ledger-amount').value = '';
-            persistData('已新增並同步約會支出紀錄');
-        };
-
-        window.deleteExpense = function(id) {
-            openConfirm('刪除支出紀錄', '確定要刪除這筆約會支出嗎？刪除後會同步更新雙方結算金額。', () => {
-                appData.expenses = appData.expenses.filter(item => item.id !== id);
-                persistData('已刪除該筆支出');
-            });
-        };
-
-        window.openSettleConfirm = function() {
-            const balance = calcBalance();
-            if (balance === 0) return;
-            const p1 = getUserLabel('p1');
-            const p2 = getUserLabel('p2');
-            const msg = balance > 0
-                ? `確認 ${p2} 已支付 $${balance.toLocaleString()} 給 ${p1} 嗎？結清後會新增一筆結清紀錄並歸零。`
-                : `確認 ${p1} 已支付 $${Math.abs(balance).toLocaleString()} 給 ${p2} 嗎？結清後會新增一筆結清紀錄並歸零。`;
-
-            openConfirm('一鍵結清', msg, () => {
-                const abs = Math.abs(balance);
-                appData.expenses.unshift({
-                    id: Date.now(),
-                    date: todayISO(),
-                    title: `帳務結清（已轉交 $${abs.toLocaleString()}）`,
-                    amount: abs * 2,
-                    payer: balance > 0 ? 'p2' : 'p1',
-                    author: currentUser || 'p1',
-                    split: 'half'
-                });
-                persistData('帳務已結清，兩清好日子 ✨');
-            });
-        };
-
-        /* ============================================================
-           3. 時光日記（公開共享 / 個人隱藏日記）
-           ============================================================ */
-        window.setDiaryFilter = function(mode) {
-            diaryFilter = mode;
-            const pubBtn = document.getElementById('diary-filter-public');
-            const priBtn = document.getElementById('diary-filter-private');
-            if (mode === 'public') {
-                pubBtn.className = 'btn-sage px-4 py-1.5 text-xs font-medium';
-                priBtn.className = 'btn-soft px-4 py-1.5 text-xs font-medium';
-            } else {
-                priBtn.className = 'btn-coffee px-4 py-1.5 text-xs font-medium';
-                pubBtn.className = 'btn-soft px-4 py-1.5 text-xs font-medium';
-            }
-            renderDiary();
-        };
-
-        window.handleMediaPreview = function(e) {
-            const file = e.target.files[0];
-            const previewEl = document.getElementById('diary-media-preview');
-            if (!file) { clearMediaPreview(); return; }
-
-            if (file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const maxW = 720;
-                        let w = img.width, h = img.height;
-                        if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w; canvas.height = h;
-                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                        const compressed = canvas.toDataURL('image/jpeg', 0.72);
-                        pendingMedia = { type: 'image', dataUrl: compressed };
-                        previewEl.innerHTML = `
-                            <img src="${compressed}" class="max-h-52 rounded-lg border border-milktea object-cover">
-                            <button type="button" onclick="clearMediaPreview()" class="mt-1.5 text-[11px] text-mocha underline block">移除照片</button>
-                        `;
-                        previewEl.classList.remove('hidden');
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            } else if (file.type.startsWith('video/')) {
-                const objUrl = URL.createObjectURL(file);
-                pendingMedia = { type: 'video', dataUrl: objUrl };
-                previewEl.innerHTML = `
-                    <video src="${objUrl}" controls class="max-h-52 rounded-lg border border-milktea bg-black/5"></video>
-                    <button type="button" onclick="clearMediaPreview()" class="mt-1.5 text-[11px] text-mocha underline block">移除影片</button>
-                `;
-                previewEl.classList.remove('hidden');
-            }
-        };
-
-        window.clearMediaPreview = function() {
-            pendingMedia = { type: null, dataUrl: null };
-            document.getElementById('diary-media').value = '';
-            const previewEl = document.getElementById('diary-media-preview');
-            previewEl.classList.add('hidden');
-            previewEl.innerHTML = '';
-        };
-
-        window.addDiary = function(e) {
-            e.preventDefault();
-            if (!currentUser) { openIdentityModal(false); return; }
-            const date = document.getElementById('diary-date').value || todayISO();
-            const time = document.getElementById('diary-time').value || '';
-            const privacy = document.getElementById('diary-privacy').value;
-            const location = document.getElementById('diary-location').value.trim();
-            const title = document.getElementById('diary-title').value.trim();
-            const content = document.getElementById('diary-content').value.trim();
-            if (!content) return;
-
-            const id = Date.now();
-            let storedUrl = null;
-            if (pendingMedia.type === 'image') storedUrl = pendingMedia.dataUrl;
-            else if (pendingMedia.type === 'video') sessionVideoMap[id] = pendingMedia.dataUrl;
-
-            appData.diaries.unshift({
-                id, date, time, location, title, content,
-                author: currentUser,
-                privacy,
-                mediaType: pendingMedia.type,
-                mediaUrl: storedUrl
-            });
-
-            document.getElementById('diary-location').value = '';
-            document.getElementById('diary-title').value = '';
-            document.getElementById('diary-content').value = '';
-            clearMediaPreview();
-
-            if (privacy === 'private') setDiaryFilter('private');
-            else setDiaryFilter('public');
-
-            persistData(privacy === 'private' ? '🔒 已收藏至你的個人隱藏日記' : '🌿 已收進公開共享時光日記');
-        };
-
-        window.deleteDiary = function(id) {
-            openConfirm('刪除這則日記', '確定要永久移除這則時光日記嗎？', () => {
-                appData.diaries = appData.diaries.filter(d => d.id !== id);
-                delete sessionVideoMap[id];
-                persistData('已刪除時光日記');
-            });
-        };
-
-        function renderDiary() {
-            const listEl = document.getElementById('diary-list');
-            const filtered = appData.diaries.filter(entry => {
-                const isPrivate = entry.privacy === 'private';
-                if (diaryFilter === 'public') return !isPrivate;
-                // 個人隱藏日記：僅顯示當前鎖定身分的隱藏日記
-                return isPrivate && entry.author === currentUser;
-            });
-
-            document.getElementById('diary-count-label').textContent = `${filtered.length} 篇`;
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="hiyori-card p-10 text-center text-xs text-mocha">${
-                    diaryFilter === 'private'
-                        ? '你還沒有寫下任何個人隱藏日記。切換上方隱私設定為「🔒 個人隱藏日記」即可安心書寫只屬於自己的秘密。'
-                        : '目前還沒有公開共享日記，寫下第一段回憶吧。'
-                }</div>`;
-                return;
-            }
-
-            listEl.innerHTML = filtered.map(entry => {
-                const authorName = getUserNameOnly(entry.author);
-                const canDelete = entry.author === currentUser;
-                const isPrivate = entry.privacy === 'private';
-
-                let mediaHtml = '';
-                if (entry.mediaType === 'image' && entry.mediaUrl) {
-                    mediaHtml = `<div class="polaroid-frame mb-4"><img src="${entry.mediaUrl}" class="w-full max-h-80 object-cover rounded-xs"></div>`;
-                } else if (entry.mediaType === 'video' && sessionVideoMap[entry.id]) {
-                    mediaHtml = `<div class="polaroid-frame mb-4"><video src="${sessionVideoMap[entry.id]}" controls class="w-full max-h-80 rounded-xs"></video></div>`;
-                }
-
-                return `
-                    <article class="hiyori-card p-5 sm:p-6 ${isPrivate ? 'bg-[#F8F3EB] border-caramel/40' : ''}">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-dashed border-milktea">
-                            <div class="flex flex-wrap items-center gap-2 text-xs text-mocha">
-                                <span class="font-eng text-sm text-coffeeDark">${escapeHtml(entry.date)}${entry.time ? ' ' + escapeHtml(entry.time) : ''}</span>
-                                ${entry.location ? `<span class="px-2 py-0.5 rounded-full bg-linen text-coffeeDark text-[11px]">📍 ${escapeHtml(entry.location)}</span>` : ''}
-                                ${isPrivate ? `<span class="px-2 py-0.5 rounded-full bg-coffee/10 text-coffeeDark text-[11px]">🔒 僅自己可見</span>` : ''}
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-[11px] text-mocha">
-                                    ${renderAvatarHtml(entry.author, 'w-5 h-5 text-[10px]')}
-                                    <span>${escapeHtml(authorName)}</span>
-                                </span>
-                                ${canDelete
-                                    ? `<button onclick="deleteDiary(${entry.id})" class="text-xs text-mocha/60 hover:text-coffeeDark px-1" title="刪除">✕</button>`
-                                    : `<span class="text-[10px] text-mocha/60" title="僅原作者可刪除">🔒</span>`
-                                }
-                            </div>
-                        </div>
-                        ${mediaHtml}
-                        ${entry.title ? `<h3 class="font-serif text-base font-medium text-coffeeDark mb-2">${escapeHtml(entry.title)}</h3>` : ''}
-                        <p class="text-sm text-coffeeDark/90 leading-7 whitespace-pre-line">${escapeHtml(entry.content)}</p>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        /* ============================================================
-           4. 願望清單（雙方投入金額詳細明細與佔比統計）
-           ============================================================ */
-        window.toggleWishDetails = function(id) {
-            if (expandedWishes.has(id)) expandedWishes.delete(id);
-            else expandedWishes.add(id);
-            renderWishlist();
-        };
-
-        function renderWishlist() {
-            const grid = document.getElementById('wish-grid');
-            if (appData.wishes.length === 0) {
-                grid.innerHTML = `<div class="hiyori-card p-10 text-center text-xs text-mocha">目前還沒有願望項目，點擊右上方「新增願望」開始規劃吧。</div>`;
-                return;
-            }
-
-            const p1Label = getUserLabel('p1');
-            const p2Label = getUserLabel('p2');
-
-            grid.innerHTML = appData.wishes.map(w => {
-                const deposits = Array.isArray(w.deposits) ? w.deposits : [];
-                const p1Total = deposits.filter(d => d.who === 'p1').reduce((s, d) => s + d.amount, 0);
-                const p2Total = deposits.filter(d => d.who === 'p2').reduce((s, d) => s + d.amount, 0);
-                const total = p1Total + p2Total;
-                const pct = w.target > 0 ? Math.min(100, Math.round((total / w.target) * 100)) : 0;
-                const p1Share = total > 0 ? Math.round((p1Total / total) * 100) : 0;
-                const p2Share = total > 0 ? 100 - p1Share : 0;
-                const achieved = pct >= 100;
-                const isExpanded = expandedWishes.has(w.id);
-
-                return `
-                    <div class="hiyori-card p-5 sm:p-6 relative overflow-hidden">
-                        ${achieved ? `<span class="achieved-stamp absolute top-4 right-4 px-2.5 py-0.5 text-[11px] rounded-sm pointer-events-none">已達成</span>` : ''}
-
-                        <div class="mb-3 pr-16">
-                            <span class="inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-linen text-mocha mb-2">${escapeHtml(w.category)}</span>
-                            <h3 class="font-serif text-base sm:text-lg font-medium text-coffeeDark">${escapeHtml(w.name)}</h3>
-                        </div>
-
-                        <div class="flex items-baseline justify-between text-xs mb-1.5">
-                            <span class="text-mocha">已存 <strong class="font-eng text-lg text-coffeeDark font-medium">$${total.toLocaleString()}</strong> / 目標 $${w.target.toLocaleString()}</span>
-                            <span class="font-eng text-base text-sageDark font-medium">${pct}%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-linen rounded-full overflow-hidden mb-4">
-                            <div class="h-full bg-sage rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-                        </div>
-
-                        <!-- 雙方貢獻統計條 -->
-                        <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
-                            <div class="bg-cream rounded-xl p-2.5 border border-milktea/70 flex items-center justify-between gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-mocha truncate">
-                                    ${renderAvatarHtml('p1', 'w-5 h-5 text-[10px]')}
-                                    <span class="truncate">${escapeHtml(getUserNameOnly('p1'))}</span>
-                                </span>
-                                <span class="font-eng font-medium text-coffeeDark shrink-0">$${p1Total.toLocaleString()} <span class="text-[10px] text-mocha">(${p1Share}%)</span></span>
-                            </div>
-                            <div class="bg-cream rounded-xl p-2.5 border border-milktea/70 flex items-center justify-between gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-mocha truncate">
-                                    ${renderAvatarHtml('p2', 'w-5 h-5 text-[10px]')}
-                                    <span class="truncate">${escapeHtml(getUserNameOnly('p2'))}</span>
-                                </span>
-                                <span class="font-eng font-medium text-coffeeDark shrink-0">$${p2Total.toLocaleString()} <span class="text-[10px] text-mocha">(${p2Share}%)</span></span>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-dashed border-milktea">
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="openDepositModal(${w.id})" class="btn-sage px-3.5 py-1.5 text-xs font-medium">＋ 存一筆</button>
-                                <button onclick="toggleWishDetails(${w.id})" class="btn-soft px-3 py-1.5 text-xs">
-                                    ${isExpanded ? '收起明細 ▲' : `明細 (${deposits.length}) ▼`}
-                                </button>
-                                <button onclick="openWishModal(${w.id})" class="btn-soft px-3 py-1.5 text-xs">修改</button>
-                            </div>
-                            <button onclick="deleteWish(${w.id})" class="text-xs text-mocha/60 hover:text-coffeeDark px-1">刪除</button>
-                        </div>
-
-                        <!-- 展開明細列表 -->
-                        ${isExpanded ? `
-                            <div class="mt-4 pt-3 border-t border-milktea/80 space-y-2">
-                                <p class="text-[11px] font-medium text-mocha tracking-wider mb-1">雙方存錢歷史明細</p>
-                                ${deposits.length === 0
-                                    ? `<p class="text-xs text-mocha/70 py-2">尚無存錢紀錄，點擊「＋ 存一筆」開始吧！</p>`
-                                    : deposits.map(d => {
-                                        const whoName = getUserNameOnly(d.who);
-                                        const canDel = !currentUser || d.who === currentUser;
-                                        return `
-                                            <div class="flex items-center justify-between gap-2 text-xs bg-cream/80 px-3 py-2 rounded-lg border border-milktea/60">
-                                                <div class="min-w-0 flex-1 flex items-center gap-2.5">
-                                                    ${renderAvatarHtml(d.who, 'w-6 h-6 text-[11px]')}
-                                                    <div class="min-w-0 flex-1">
-                                                        <div class="flex items-center gap-2">
-                                                            <span class="font-medium text-coffeeDark">${escapeHtml(whoName)}</span>
-                                                            <span class="text-[10px] text-mocha">${escapeHtml(d.date)}</span>
-                                                        </div>
-                                                        ${d.note ? `<p class="text-[11px] text-mocha truncate mt-0.5">${escapeHtml(d.note)}</p>` : ''}
-                                                    </div>
-                                                </div>
-                                                <div class="flex items-center gap-2.5 shrink-0">
-                                                    <span class="font-eng font-medium text-sageDark">+$${d.amount.toLocaleString()}</span>
-                                                    ${canDel
-                                                        ? `<button onclick="deleteDeposit(${w.id}, ${d.id})" class="text-[11px] text-mocha/60 hover:text-coffeeDark" title="刪除此筆紀錄">✕</button>`
-                                                        : `<span class="text-[10px] text-mocha/50">🔒</span>`
-                                                    }
-                                                </div>
-                                            </div>
-                                        `;
-                                    }).join('')
-                                }
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.openWishModal = function(editId = null) {
-            const titleEl = document.getElementById('wish-modal-title');
-            if (editId) {
-                const w = appData.wishes.find(item => item.id === editId);
-                if (!w) return;
-                titleEl.textContent = '修改共同願望';
-                document.getElementById('wish-edit-id').value = w.id;
-                document.getElementById('wish-name').value = w.name;
-                document.getElementById('wish-category').value = w.category;
-                document.getElementById('wish-target').value = w.target;
-            } else {
-                titleEl.textContent = '新增共同願望';
-                document.getElementById('wish-edit-id').value = '';
-                document.getElementById('wish-name').value = '';
-                document.getElementById('wish-category').value = '旅行';
-                document.getElementById('wish-target').value = '';
-            }
-            openModal('wish-modal');
-        };
-
-        window.saveWish = function(e) {
-            e.preventDefault();
-            const editId = document.getElementById('wish-edit-id').value;
-            const name = document.getElementById('wish-name').value.trim();
-            const category = document.getElementById('wish-category').value;
-            const target = parseInt(document.getElementById('wish-target').value, 10);
-            if (!name || isNaN(target) || target <= 0) return;
-
-            if (editId) {
-                const idx = appData.wishes.findIndex(w => w.id === Number(editId));
-                if (idx !== -1) {
-                    appData.wishes[idx] = { ...appData.wishes[idx], name, category, target };
-                }
-            } else {
-                const newId = Date.now();
-                appData.wishes.unshift({ id: newId, name, category, target, deposits: [] });
-                expandedWishes.add(newId);
-            }
-            closeModal('wish-modal');
-            persistData(editId ? '已更新願望目標 ✨' : '已新增共同願望 ✨');
-        };
-
-        window.openDepositModal = function(id) {
-            if (!currentUser) { openIdentityModal(false); return; }
-            const w = appData.wishes.find(item => item.id === id);
-            if (!w) return;
-            document.getElementById('deposit-wish-id').value = id;
-            document.getElementById('deposit-wish-name').textContent = w.name;
-            document.getElementById('deposit-writer-name').textContent = getUserLabel(currentUser);
-            document.getElementById('deposit-amount').value = '';
-            document.getElementById('deposit-note').value = '';
-            openModal('deposit-modal');
-        };
-
-        window.setDepositAmount = function(amt) {
-            document.getElementById('deposit-amount').value = amt;
-        };
-
-        window.confirmDeposit = function(e) {
-            e.preventDefault();
-            const id = Number(document.getElementById('deposit-wish-id').value);
-            const amt = parseInt(document.getElementById('deposit-amount').value, 10);
-            const note = document.getElementById('deposit-note').value.trim();
-            if (isNaN(amt) || amt <= 0) return;
-
-            const w = appData.wishes.find(item => item.id === id);
-            if (w) {
-                if (!Array.isArray(w.deposits)) w.deposits = [];
-                w.deposits.unshift({
-                    id: Date.now(),
-                    who: currentUser || 'p1',
-                    amount: amt,
-                    date: nowDateTimeStr(),
-                    note
-                });
-                expandedWishes.add(id);
-                closeModal('deposit-modal');
-                persistData(`已為「${w.name}」存入 $${amt.toLocaleString()}`);
-            }
-        };
-
-        window.deleteDeposit = function(wishId, depositId) {
-            openConfirm('刪除單筆存錢紀錄', '確定要刪除這筆誤記的存錢明細嗎？總額與雙方佔比將自動重算。', () => {
-                const w = appData.wishes.find(item => item.id === wishId);
-                if (w && Array.isArray(w.deposits)) {
-                    w.deposits = w.deposits.filter(d => d.id !== depositId);
-                    persistData('已刪除該筆存錢明細並重算總額');
-                }
-            });
-        };
-
-        window.deleteWish = function(id) {
-            openConfirm('刪除願望', '確定要移除這個願望以及底下的所有存錢明細嗎？', () => {
-                appData.wishes = appData.wishes.filter(w => w.id !== id);
-                persistData('已移除願望項目');
-            });
-        };
-
-        function renderAll() {
-            updateIdentityUI();
-            renderBeginning();
-            renderLedger();
-            renderDiary();
-            renderWishlist();
-        }
-
-        // 啟動初始化
-        window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('ledger-date').value = todayISO();
-            document.getElementById('diary-date').value = todayISO();
-            initCloud();
+    async function submitDiary() {
+      const content = document.getElementById('diaryContent').value.trim();
+      if (!content && !pendingPhotoBase64) return alert('請先輸入日記內容或選擇一張照片喔！');
+      const btn = document.getElementById('submitDiaryBtn'); btn.disabled = true;
+      setSyncStatus('loading', '正在上傳照片並寫入雲端...');
+      const payload = {
+        action: 'addDiary', id: Date.now().toString(),
+        date: document.getElementById('diaryDate').value,
+        time: document.getElementById('diaryTime').value,
+        location: document.getElementById('diaryLocation').value.trim(),
+        author: state.author,
+        isPrivate: document.getElementById('diaryPrivacy').value === 'true',
+        content, photoBase64: pendingPhotoBase64
+      };
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
-    </script>
+        const result = await res.json();
+        if (result.status === 'ok') {
+          document.getElementById('diaryLocation').value = '';
+          document.getElementById('diaryContent').value = '';
+          document.getElementById('diaryPhoto').value = '';
+          document.getElementById('photoPreview').style.display = 'none';
+          pendingPhotoBase64 = '';
+          await loadFromCloud();
+        } else { setSyncStatus('error', '發布失敗'); }
+      } catch (err) {
+        console.error(err); setSyncStatus('error', '上傳失敗，請稍後再試');
+      } finally { btn.disabled = false; }
+    }
+
+    function setDiaryFilter(mode) {
+      diaryFilter = mode;
+      document.getElementById('tabShared').classList.toggle('active', mode === 'shared');
+      document.getElementById('tabPrivate').classList.toggle('active', mode === 'private');
+      renderDiaries();
+    }
+
+    function renderDiaries() {
+      const container = document.getElementById('diaryList');
+      const filtered = diaries.filter(d => {
+        const isPriv = String(d.isPrivate) === 'true';
+        return diaryFilter === 'shared' ? !isPriv : (isPriv && d.author === state.author);
+      });
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty">${diaryFilter === 'shared' ? '還沒有共同日記，寫下第一篇吧！' : '你目前還沒有隱藏日記。'}</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(d => {
+        const isPriv = String(d.isPrivate) === 'true';
+        const who = d.author === 'B' ? 'B' : 'A';
+        const p = state.profiles[who];
+        return `
+          <article class="item-card">
+            <div class="item-meta">
+              <div><strong>${formatDateInput(d.date)}</strong> ${escapeHtml(d.time || '')} ${d.location ? `<span>📍 ${escapeHtml(d.location)}</span>` : ''}</div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="badge"><span class="avatar-sm" style="width:18px;height:18px;font-size:0.7rem;">${getAvatarInner(who)}</span>${escapeHtml(p.name)}</span>
+                ${isPriv ? '<span class="badge private">🔒 僅本人可見</span>' : ''}
+              </div>
+            </div>
+            <div class="diary-content">${escapeHtml(d.content || '')}</div>
+            ${d.photoUrl ? `<img class="diary-photo" src="${d.photoUrl}" alt="日記照片" loading="lazy" />` : ''}
+          </article>`;
+      }).join('');
+    }
+
+    async function addAA() {
+      const title = document.getElementById('aaTitle').value.trim();
+      const amount = Number(document.getElementById('aaAmount').value);
+      const date = document.getElementById('aaDate').value;
+      const split = document.getElementById('aaSplit').value;
+      if (!title || !amount || amount <= 0) return alert('請填寫項目與有效金額');
+      const record = { id: Date.now().toString(), title, amount, date, split, payer: state.author };
+      state.aaRecords.unshift(record); saveLocal();
+      document.getElementById('aaTitle').value = ''; document.getElementById('aaAmount').value = '';
+      renderAA();
+      await postCloud({ action: 'addAA', ...record });
+    }
+
+    async function deleteAA(id) {
+      const target = state.aaRecords.find(r => r.id === id);
+      if (!target || target.payer !== state.author) return;
+      state.aaRecords = state.aaRecords.filter(r => r.id !== id);
+      saveLocal(); renderAA();
+      await postCloud({ action: 'deleteAA', id });
+    }
+
+    async function settleAllAA() {
+      if (!state.aaRecords.length || !confirm('確定要一鍵結清所有 AA 紀錄嗎？')) return;
+      state.aaRecords = []; saveLocal(); renderAA();
+      await postCloud({ action: 'settleAA' });
+    }
+
+    function renderAA() {
+      let aShouldGet = 0;
+      state.aaRecords.forEach(r => {
+        const share = r.split === 'aa' ? r.amount / 2 : r.amount;
+        aShouldGet += (r.payer === 'A' ? share : -share);
+      });
+      const settleText = document.getElementById('settleText');
+      if (Math.abs(aShouldGet) < 0.5) settleText.textContent = '目前帳務已結清 ✨';
+      else if (aShouldGet > 0) settleText.textContent = `${state.profiles.B.name} 應給 ${state.profiles.A.name} NT$ ${Math.round(aShouldGet)}`;
+      else settleText.textContent = `${state.profiles.A.name} 應給 ${state.profiles.B.name} NT$ ${Math.round(-aShouldGet)}`;
+
+      const list = document.getElementById('aaList');
+      if (!state.aaRecords.length) { list.innerHTML = '<div class="empty">目前沒有待結算的約會記帳。</div>'; return; }
+      list.innerHTML = state.aaRecords.map(r => {
+        const who = r.payer === 'B' ? 'B' : 'A';
+        const isOwner = who === state.author;
+        return `
+          <div class="item-card">
+            <div class="item-meta">
+              <div><strong>${escapeHtml(r.title)}</strong> · ${r.date}</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="badge"><span class="avatar-sm" style="width:18px;height:18px;font-size:0.7rem;">${getAvatarInner(who)}</span>${escapeHtml(state.profiles[who].name)} 先付</span>
+                ${isOwner ? `<button class="btn btn-danger btn-sm" onclick="deleteAA('${r.id}')">刪除</button>` : '<span class="badge lock">🔒 本人可刪</span>'}
+              </div>
+            </div>
+            <div style="font-size:0.9rem;color:var(--coffee);">金額 NT$ ${r.amount}（${r.split === 'aa' ? 'AA 一人一半' : '幫對方全出'}）</div>
+          </div>`;
+      }).join('');
+    }
+
+    async function addWish() {
+      const title = document.getElementById('wishTitle').value.trim();
+      const target = Number(document.getElementById('wishTarget').value);
+      if (!title || !target || target <= 0) return alert('請輸入願望名稱與目標金額');
+      const wish = { id: Date.now().toString(), title, target, deposits: [] };
+      state.wishes.unshift(wish); saveLocal();
+      document.getElementById('wishTitle').value = ''; document.getElementById('wishTarget').value = '';
+      renderWishes();
+      await postCloud({ action: 'addWish', id: wish.id, title, target });
+    }
+
+    async function depositWish(wishId) {
+      const input = document.getElementById('dep-amt-' + wishId);
+      const noteInput = document.getElementById('dep-note-' + wishId);
+      const amount = Number(input.value);
+      if (!amount || amount <= 0) return alert('請輸入有效的存錢金額');
+      const wish = state.wishes.find(w => w.id === wishId); if (!wish) return;
+      const dep = {
+        id: Date.now().toString(), wishId, author: state.author, amount,
+        note: noteInput.value.trim(), time: new Date().toLocaleString('zh-TW', { hour12: false })
+      };
+      wish.deposits.unshift(dep); saveLocal(); renderWishes();
+      await postCloud({ action: 'addDeposit', ...dep });
+    }
+
+    async function deleteDeposit(wishId, depId) {
+      const wish = state.wishes.find(w => w.id === wishId); if (!wish) return;
+      const target = wish.deposits.find(d => d.id === depId);
+      if (!target || target.author !== state.author) return;
+      wish.deposits = wish.deposits.filter(d => d.id !== depId);
+      saveLocal(); renderWishes();
+      await postCloud({ action: 'deleteDeposit', id: depId });
+    }
+
+    async function deleteWish(wishId) {
+      if (!confirm('確定要刪除這個願望嗎？')) return;
+      state.wishes = state.wishes.filter(w => w.id !== wishId);
+      saveLocal(); renderWishes();
+      await postCloud({ action: 'deleteWish', id: wishId });
+    }
+
+    function renderWishes() {
+      const container = document.getElementById('wishList');
+      if (!state.wishes.length) { container.innerHTML = '<div class="card empty">還沒有共同願望，新增第一個一起存錢的目標吧！</div>'; return; }
+      container.innerHTML = state.wishes.map(w => {
+        const sumA = w.deposits.filter(d => d.author === 'A').reduce((s, d) => s + d.amount, 0);
+        const sumB = w.deposits.filter(d => d.author === 'B').reduce((s, d) => s + d.amount, 0);
+        const total = sumA + sumB;
+        const pctA = Math.min(100, (sumA / w.target) * 100);
+        const pctB = Math.min(100 - pctA, (sumB / w.target) * 100);
+        return `
+          <div class="card">
+            <div class="item-meta">
+              <strong style="font-size:1.05rem;color:var(--coffee-dark);">${escapeHtml(w.title)}</strong>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${total >= w.target ? '<span class="badge done">已達成 🎉</span>' : `<span class="badge">${Math.round((total / w.target) * 100)}%</span>`}
+                <button class="btn btn-danger btn-sm" onclick="deleteWish('${w.id}')">刪除願望</button>
+              </div>
+            </div>
+            <div style="font-size:0.9rem;color:var(--coffee);">已存 NT$ ${total} / 目標 NT$ ${w.target}</div>
+            <div class="progress-bar"><div class="progress-a" style="width:${pctA}%"></div><div class="progress-b" style="width:${pctB}%"></div></div>
+            <div class="wish-contrib-row"><span>${escapeHtml(state.profiles.A.name)}：NT$ ${sumA}</span><span>${escapeHtml(state.profiles.B.name)}：NT$ ${sumB}</span></div>
+            <div class="grid-2" style="margin-bottom:6px;">
+              <input type="number" id="dep-amt-${w.id}" min="1" placeholder="輸入存錢金額" />
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="dep-note-${w.id}" placeholder="備註（選填）" />
+                <button class="btn btn-sm" style="white-space:nowrap;" onclick="depositWish('${w.id}')">存一筆</button>
+              </div>
+            </div>
+            ${w.deposits.length ? `
+              <div class="history-list">
+                ${w.deposits.map(d => {
+                  const who = d.author === 'B' ? 'B' : 'A';
+                  const isOwner = who === state.author;
+                  return `
+                    <div class="history-row">
+                      <span style="display:inline-flex;align-items:center;gap:6px;">
+                        <span class="avatar-sm" style="width:18px;height:18px;font-size:0.7rem;">${getAvatarInner(who)}</span>
+                        <strong>${escapeHtml(state.profiles[who].name)}</strong> +NT$ ${d.amount}
+                        ${d.note ? `<span style="color:var(--coffee-light);">(${escapeHtml(d.note)})</span>` : ''}
+                      </span>
+                      <span style="display:inline-flex;align-items:center;gap:8px;color:var(--coffee-light);font-size:0.76rem;">
+                        ${escapeHtml(d.time || '')}
+                        ${isOwner ? `<button class="btn btn-danger btn-sm" style="padding:2px 6px;" onclick="deleteDeposit('${w.id}','${d.id}')">×</button>` : '<span title="僅本人可刪除">🔒</span>'}
+                      </span>
+                    </div>`;
+                }).join('')}
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
 </body>
 </html>
